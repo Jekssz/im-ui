@@ -63,7 +63,7 @@ importers:
 
   playground:
     dependencies:
-      '@jekssz/ui-core':
+      '@jekssz/im-ui':
         specifier: workspace:*
         version: link:..
       next:

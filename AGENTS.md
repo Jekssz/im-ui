@@ -2,10 +2,10 @@
 
 ## Projeto
 
-- Este repositório é o pacote compartilhado privado `@jekssz/ui-core`, publicado no GitHub Packages sob o usuário/owner GitHub `jekssz`.
+- Este repositório é o pacote compartilhado privado `@jekssz/im-ui`, publicado no GitHub Packages sob o usuário/owner GitHub `jekssz`.
 - Ele contém somente componentes compartilhados entre monorepos independentes. Não mova as aplicações consumidoras para este repositório.
 - `playground/` é apenas um app local Next.js de demonstração e nunca deve entrar no tarball.
-- O pacote usa pnpm; `pnpm-workspace.yaml` inclui a raiz e `playground/`. O playground consome `@jekssz/ui-core` via `workspace:*` e importa o `dist` compilado.
+- O pacote usa pnpm; `pnpm-workspace.yaml` inclui a raiz e `playground/`. O playground consome `@jekssz/im-ui` via `workspace:*` e importa o `dist` compilado.
 
 ## Comandos
 
@@ -22,7 +22,7 @@
 - Componentes: `src/components/`; hooks: `src/hooks/`; utilitários: `src/lib/`.
 - O build usa `tsconfig.build.json`, `rootDir: src`, `outDir: dist`, `declaration: true`.
 - Imports entre módulos do pacote são relativos. Evite aliases `@/` para que os arquivos emitidos em `dist` sejam resolvidos por consumidores externos.
-- Exports públicos usam subpaths derivados dos arquivos: `@jekssz/ui-core/modal`, `@jekssz/ui-core/alert` e `@jekssz/ui-core/page-shell`.
+- Exports públicos usam subpaths derivados dos arquivos: `@jekssz/im-ui/modal`, `@jekssz/im-ui/alert` e `@jekssz/im-ui/page-shell`.
 - Preserve diretivas como `"use client"` nos módulos client (por exemplo, Modal baseado em Radix Dialog).
 - Componentes atuais: `Modal` controlado (`open`, `onOpenChange`, `title`, `description?`, `children`, `className?`, `contentProps?`); `Alert` com variantes `default`, `destructive`, `success`; `PageShell` com `title`, `actions?`, `children`, `className?`.
 - Para novas variantes, prefira props/slots e `class-variance-authority`. Não incluir API, regras de negócio ou rotas próprias dos consumidores.
@@ -30,9 +30,9 @@
 ## Estilos e tema
 
 - Componentes usam classes Tailwind semânticas como `bg-background`, `text-foreground`, `text-primary`, `border-border`, `text-muted-foreground` e `text-destructive`; não introduza cores fixas nas classes dos componentes.
-- Tailwind CSS v4 é responsabilidade do consumidor. O consumidor importa Tailwind na sua folha global, define os tokens semânticos em `@theme` e aponta `@source` para `node_modules/@jekssz/ui-core/dist`.
+- Tailwind CSS v4 é responsabilidade do consumidor. O consumidor importa Tailwind na sua folha global, define os tokens semânticos em `@theme` e aponta `@source` para `node_modules/@jekssz/im-ui/dist`.
 - O playground implementa tokens de demonstração claro/escuro em `playground/app/globals.css` e aponta `@source` para `../../dist`.
-- O consumidor Next precisa configurar `transpilePackages: ["@jekssz/ui-core"]` e importar sua folha global no layout raiz.
+- O consumidor Next precisa configurar `transpilePackages: ["@jekssz/im-ui"]` e importar sua folha global no layout raiz.
 - Atualmente não é necessário importar `tw-animate-css`; não adicione classes que dependem dele sem também atualizar dependências e README.
 
 ## Consumidores e publicação

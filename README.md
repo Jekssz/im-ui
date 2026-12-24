@@ -1,4 +1,4 @@
-# @jekssz/ui-core
+# @jekssz/im-ui
 
 Pacote privado de componentes compartilhados para aplicações Next.js, shadcn/ui e Tailwind CSS v4. O pacote fornece componentes sem rotas ou regras de negócio e usa o escopo GitHub `@jekssz`.
 
@@ -13,9 +13,11 @@ pnpm build
 pnpm --dir playground build
 ```
 
-`pnpm playground` faz um build inicial do pacote e inicia o watch do TypeScript junto com `next dev`. O playground importa `@jekssz/ui-core` como consumidor, através dos arquivos compilados em `dist`.
+`pnpm playground` faz um build inicial do pacote e inicia o watch do TypeScript junto com `next dev`. O playground importa `@jekssz/im-ui` como consumidor, através dos arquivos compilados em `dist`.
 
-Componentes ficam em `src/components`, hooks em `src/hooks` e utilitários em `src/lib`. Os subpaths públicos seguem o nome do arquivo, por exemplo `@jekssz/ui-core/modal`, `@jekssz/ui-core/alert` e `@jekssz/ui-core/page-shell`. Imports entre arquivos do pacote devem ser relativos.
+No playground, acesse `/data-grid` para experimentar busca, filtro, seleção e paginação com dados fictícios.
+
+Componentes ficam em `src/components`, hooks em `src/hooks` e utilitários em `src/lib`. Os subpaths públicos seguem o nome do arquivo, por exemplo `@jekssz/im-ui/modal`, `@jekssz/im-ui/alert` e `@jekssz/im-ui/page-shell`. Imports entre arquivos do pacote devem ser relativos.
 
 ## Tema e CSS no consumidor
 
@@ -23,7 +25,7 @@ O consumidor importa Tailwind v4 e define `@source` para o pacote instalado para
 
 ```css
 @import "tailwindcss";
-@source "../node_modules/@jekssz/ui-core/dist";
+@source "../node_modules/@jekssz/im-ui/dist";
 
 @theme {
   --color-background: var(--background);
@@ -61,7 +63,7 @@ Ative a compilação do pacote no `next.config.ts`:
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@jekssz/ui-core"],
+  transpilePackages: ["@jekssz/im-ui"],
 };
 
 export default nextConfig;
@@ -70,15 +72,15 @@ export default nextConfig;
 Importe componentes por subpath:
 
 ```tsx
-import { Modal } from "@jekssz/ui-core/modal";
-import { Alert } from "@jekssz/ui-core/alert";
-import { PageShell } from "@jekssz/ui-core/page-shell";
+import { Modal } from "@jekssz/im-ui/modal";
+import { Alert } from "@jekssz/im-ui/alert";
+import { PageShell } from "@jekssz/im-ui/page-shell";
 ```
 
-O `DataGrid` fornece uma composição de tabela com seleção opcional, estados de carregamento/vazio, ações, paginação e controles de busca e filtros integrados aos parâmetros da URL. Importe-o de `@jekssz/ui-core/data-grid` e use dentro de um Client Component do Next.js:
+O `DataGrid` fornece uma composição de tabela com seleção opcional, estados de carregamento/vazio, ações, paginação e controles de busca e filtros integrados aos parâmetros da URL. Importe-o de `@jekssz/im-ui/data-grid` e use dentro de um Client Component do Next.js:
 
 ```tsx
-import { DataGrid } from "@jekssz/ui-core/data-grid";
+import { DataGrid } from "@jekssz/im-ui/data-grid";
 
 <DataGrid.Root enableCheckbox>
   <DataGrid.Header.Root>
@@ -113,9 +115,9 @@ Configure `NODE_AUTH_TOKEN` na sessão ou no secret do CI. Uma configuração lo
 Instale com:
 
 ```sh
-pnpm add @jekssz/ui-core
+pnpm add @jekssz/im-ui
 # ou
-npm install @jekssz/ui-core
+npm install @jekssz/im-ui
 ```
 
 ### Yarn Berry (2+)
@@ -135,7 +137,7 @@ Configure `npmAuthToken` em arquivo de configuração do usuário/CI ou variáve
 npmAuthToken: "${NODE_AUTH_TOKEN}"
 ```
 
-Instale com `yarn add @jekssz/ui-core`.
+Instale com `yarn add @jekssz/im-ui`.
 
 ## Versionamento e publicação
 

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@jekssz/ui-core"],
+  transpilePackages: ["@jekssz/im-ui"],
 };
 
 export default nextConfig;
