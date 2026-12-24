@@ -75,6 +75,23 @@ import { Alert } from "@jekssz/ui-core/alert";
 import { PageShell } from "@jekssz/ui-core/page-shell";
 ```
 
+O `DataGrid` fornece uma composição de tabela com seleção opcional, estados de carregamento/vazio, ações, paginação e controles de busca e filtros integrados aos parâmetros da URL. Importe-o de `@jekssz/ui-core/data-grid` e use dentro de um Client Component do Next.js:
+
+```tsx
+import { DataGrid } from "@jekssz/ui-core/data-grid";
+
+<DataGrid.Root enableCheckbox>
+  <DataGrid.Header.Root>
+    <DataGrid.Header.Searcher placeholder="Buscar registros" />
+  </DataGrid.Header.Root>
+  <DataGrid.Content.Root>
+    <DataGrid.Content.Table>{/* cabeçalho e linhas */}</DataGrid.Content.Table>
+  </DataGrid.Content.Root>
+</DataGrid.Root>
+```
+
+Os controles de busca, filtro e paginação usam `next/navigation`; o consumidor precisa renderizá-los dentro do roteador App do Next.js. Os primitivos internos do grid são empacotados junto com o componente.
+
 ## Instalação e autenticação
 
 Configure o registry no projeto consumidor, sem salvar tokens no repositório. O token deve ter acesso de leitura ao GitHub Packages e ficar na configuração local/CI do usuário.
