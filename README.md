@@ -19,6 +19,8 @@ No playground, acesse `/data-grid` para experimentar busca, filtro, seleção e 
 
 Componentes ficam em `src/components`, hooks em `src/hooks` e utilitários em `src/lib`. Os subpaths públicos seguem o nome do arquivo, por exemplo `@jekssz/im-ui/modal`, `@jekssz/im-ui/alert` e `@jekssz/im-ui/page-shell`. Imports entre arquivos do pacote devem ser relativos.
 
+Cada componente deve ter seu subpath público resolvido em `package.json`. Componentes organizados em pastas usam exports explícitos para seus arquivos compilados e declarações, como `@jekssz/im-ui/data-grid`.
+
 ## Tema e CSS no consumidor
 
 O consumidor importa Tailwind v4 e define `@source` para o pacote instalado para que Tailwind encontre as classes dos componentes:

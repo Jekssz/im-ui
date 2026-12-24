@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { DataGrid } from "@jekssz/im-ui/data-grid/data-grid";
+import { DataGrid } from "@jekssz/im-ui/data-grid";
 import { PageShell } from "@jekssz/im-ui/page-shell";
 
 const records = [
