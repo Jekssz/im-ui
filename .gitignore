@@ -1,0 +1,5 @@
+node_modules/
+dist/
+playground/.next/
+playground/node_modules/
+*.tsbuildinfo
