@@ -213,18 +213,22 @@ function DateFilterPresets({ className, buttonClassName, ...props }: DateFilterP
       aria-label={ariaLabel}
       className={cn('flex flex-wrap gap-2', className)}
     >
-      {options.map(({ value, label }) => (
-        <Button
-          key={value}
-          type="button"
-          variant="outline"
-          aria-pressed={selectedPreset === value}
-          onClick={() => onPresetChange(value)}
-          className={cn(presetButtonVariants({ active: selectedPreset === value }), buttonClassName)}
-        >
-          {label}
-        </Button>
-      ))}
+      {options.map(({ value, label }) => {
+        const selected = selectedPreset === value;
+
+        return (
+          <Button
+            key={value}
+            type="button"
+            variant={selected ? 'default' : 'outline'}
+            aria-pressed={selected}
+            onClick={() => onPresetChange(value)}
+            className={cn(presetButtonVariants({ active: selected }), buttonClassName)}
+          >
+            {label}
+          </Button>
+        );
+      })}
     </div>
   );
 }
