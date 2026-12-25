@@ -98,13 +98,13 @@ import { DataGrid } from "@jekssz/im-ui/data-grid";
 
 Os controles de busca, filtro e paginação usam `next/navigation`; o consumidor precisa renderizá-los dentro do roteador App do Next.js. Os primitivos internos do grid são empacotados junto com o componente.
 
-O seletor de período reutilizável está disponível em `@jekssz/im-ui/feed/date-filter` como `FeedDateFilter`, seguindo o padrão de componentes compostos. O `Root` recebe as opções de período, datas controladas, data máxima e callbacks; seus filhos definem a composição da barra e do intervalo personalizado:
+O seletor de período reutilizável está disponível em `@jekssz/im-ui/date-filter/date-filter` como `DateFilter`, seguindo o padrão de componentes compostos. O `Root` recebe as opções de período, datas controladas, data máxima e callbacks; seus filhos definem a composição da barra e do intervalo personalizado:
 
 ```tsx
-import { FeedDateFilter } from "@jekssz/im-ui/feed/date-filter";
+import { DateFilter } from "@jekssz/im-ui/date-filter/date-filter";
 
-<FeedDateFilter.Root
-  ariaLabel="Período do feed"
+<DateFilter.Root
+  ariaLabel="Período"
   options={options}
   selectedPreset={selectedPreset}
   customPreset="custom"
@@ -117,18 +117,18 @@ import { FeedDateFilter } from "@jekssz/im-ui/feed/date-filter";
   maxDate={maxDate}
   minYear={2022}
 >
-  <FeedDateFilter.Toolbar className="flex flex-wrap items-center justify-between gap-3">
-    <FeedDateFilter.Presets />
-  </FeedDateFilter.Toolbar>
-  <FeedDateFilter.CustomRange>
-    <FeedDateFilter.YearSelect />
-    <FeedDateFilter.MonthSelect />
-    <FeedDateFilter.StartDateInput />
-    <FeedDateFilter.EndDateInput />
-    <FeedDateFilter.ApplyButton />
-    <FeedDateFilter.Error />
-  </FeedDateFilter.CustomRange>
-</FeedDateFilter.Root>
+  <DateFilter.Toolbar className="flex flex-wrap items-center justify-between gap-3">
+    <DateFilter.Presets />
+  </DateFilter.Toolbar>
+  <DateFilter.CustomRange>
+    <DateFilter.YearSelect />
+    <DateFilter.MonthSelect />
+    <DateFilter.StartDateInput />
+    <DateFilter.EndDateInput />
+    <DateFilter.ApplyButton />
+    <DateFilter.Error />
+  </DateFilter.CustomRange>
+</DateFilter.Root>
 ```
 
 ## Instalação e autenticação

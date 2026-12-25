@@ -20,7 +20,7 @@ const presetButtonVariants = cva(
   },
 );
 
-export type FeedDateFilterRange = { startDate: string; endDate: string };
+export type DateFilterRange = { startDate: string; endDate: string };
 
 const MONTHS = [
   'Janeiro',
@@ -37,7 +37,7 @@ const MONTHS = [
   'Dezembro',
 ];
 
-function getMonthRange(year: string, month: string, maxDate: string): FeedDateFilterRange {
+function getMonthRange(year: string, month: string, maxDate: string): DateFilterRange {
   const monthNumber = Number(month);
   const monthValue = String(monthNumber).padStart(2, '0');
   const startDate = `${year}-${monthValue}-01`;
@@ -46,14 +46,14 @@ function getMonthRange(year: string, month: string, maxDate: string): FeedDateFi
   return { startDate, endDate: monthEnd > maxDate ? maxDate : monthEnd };
 }
 
-export type FeedDateFilterOption<Preset extends string> = {
+export type DateFilterOption<Preset extends string> = {
   value: Preset;
   label: string;
 };
 
-export interface FeedDateFilterProps<Preset extends string> extends HTMLAttributes<HTMLDivElement> {
+export interface DateFilterProps<Preset extends string> extends HTMLAttributes<HTMLDivElement> {
   ariaLabel: string;
-  options: readonly FeedDateFilterOption<Preset>[];
+  options: readonly DateFilterOption<Preset>[];
   selectedPreset: Preset;
   customPreset: Preset;
   onPresetChange: (preset: Preset) => void;
@@ -61,15 +61,15 @@ export interface FeedDateFilterProps<Preset extends string> extends HTMLAttribut
   endDate: string;
   onStartDateChange: (value: string) => void;
   onEndDateChange: (value: string) => void;
-  onApply: (range: FeedDateFilterRange) => void;
+  onApply: (range: DateFilterRange) => void;
   maxDate: string;
   minYear?: number;
   disabled?: boolean;
 }
 
-interface FeedDateFilterContextValue {
+interface DateFilterContextValue {
   ariaLabel: string;
-  options: readonly FeedDateFilterOption<string>[];
+  options: readonly DateFilterOption<string>[];
   selectedPreset: string;
   customPreset: string;
   onPresetChange: (preset: string) => void;
@@ -77,7 +77,7 @@ interface FeedDateFilterContextValue {
   endDate: string;
   onStartDateChange: (value: string) => void;
   onEndDateChange: (value: string) => void;
-  onApply: (range: FeedDateFilterRange) => void;
+  onApply: (range: DateFilterRange) => void;
   maxDate: string;
   disabled: boolean;
   selectedYear: string;
@@ -90,15 +90,15 @@ interface FeedDateFilterContextValue {
   rangeError: string;
 }
 
-const FeedDateFilterContext = createContext<FeedDateFilterContextValue | null>(null);
+const DateFilterContext = createContext<DateFilterContextValue | null>(null);
 
-function useFeedDateFilter() {
-  const context = useContext(FeedDateFilterContext);
-  if (!context) throw new Error('FeedDateFilter subcomponents must be rendered inside FeedDateFilter.Root.');
+function useDateFilter() {
+  const context = useContext(DateFilterContext);
+  if (!context) throw new Error('DateFilter subcomponents must be rendered inside DateFilter.Root.');
   return context;
 }
 
-function FeedDateFilterRoot<Preset extends string>({
+function DateFilterRoot<Preset extends string>({
   ariaLabel,
   options,
   selectedPreset,
@@ -115,7 +115,7 @@ function FeedDateFilterRoot<Preset extends string>({
   className = 'space-y-3',
   children,
   ...rootProps
-}: FeedDateFilterProps<Preset>) {
+}: DateFilterProps<Preset>) {
   const [rangeError, setRangeError] = useState('');
   const [selectedYear, setSelectedYear] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('');
@@ -163,7 +163,7 @@ function FeedDateFilterRoot<Preset extends string>({
     onApply({ startDate, endDate });
   }
 
-  const contextValue: FeedDateFilterContextValue = {
+  const contextValue: DateFilterContextValue = {
     ariaLabel,
     options,
     selectedPreset,
@@ -187,24 +187,24 @@ function FeedDateFilterRoot<Preset extends string>({
   };
 
   return (
-    <FeedDateFilterContext.Provider value={contextValue}>
+    <DateFilterContext.Provider value={contextValue}>
       <div {...rootProps} className={cn('space-y-3', className)}>
         {children}
       </div>
-    </FeedDateFilterContext.Provider>
+    </DateFilterContext.Provider>
   );
 }
 
-function FeedDateFilterToolbar({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+function DateFilterToolbar({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={cn(className)} />;
 }
 
-export interface FeedDateFilterPresetsProps extends HTMLAttributes<HTMLDivElement> {
+export interface DateFilterPresetsProps extends HTMLAttributes<HTMLDivElement> {
   buttonClassName?: string;
 }
 
-function FeedDateFilterPresets({ className, buttonClassName, ...props }: FeedDateFilterPresetsProps) {
-  const { ariaLabel, options, selectedPreset, onPresetChange } = useFeedDateFilter();
+function DateFilterPresets({ className, buttonClassName, ...props }: DateFilterPresetsProps) {
+  const { ariaLabel, options, selectedPreset, onPresetChange } = useDateFilter();
 
   return (
     <div
@@ -229,11 +229,11 @@ function FeedDateFilterPresets({ className, buttonClassName, ...props }: FeedDat
   );
 }
 
-function FeedDateFilterCustomRange({
+function DateFilterCustomRange({
   className,
   ...props
 }: Omit<FormHTMLAttributes<HTMLFormElement>, 'onSubmit'>) {
-  const { selectedPreset, customPreset, handleSubmit } = useFeedDateFilter();
+  const { selectedPreset, customPreset, handleSubmit } = useDateFilter();
   if (selectedPreset !== customPreset) return null;
 
   return (
@@ -248,12 +248,12 @@ function FeedDateFilterCustomRange({
   );
 }
 
-export interface FeedDateFilterSelectFieldProps extends HTMLAttributes<HTMLLabelElement> {
+export interface DateFilterSelectFieldProps extends HTMLAttributes<HTMLLabelElement> {
   triggerClassName?: string;
 }
 
-function FeedDateFilterYearSelect({ className, triggerClassName, ...props }: FeedDateFilterSelectFieldProps) {
-  const { disabled, selectedYear, yearOptions, setYear } = useFeedDateFilter();
+function DateFilterYearSelect({ className, triggerClassName, ...props }: DateFilterSelectFieldProps) {
+  const { disabled, selectedYear, yearOptions, setYear } = useDateFilter();
 
   return (
     <label {...props} className={cn('flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto', className)}>
@@ -262,7 +262,7 @@ function FeedDateFilterYearSelect({ className, triggerClassName, ...props }: Fee
         <SelectTrigger aria-label="Ano" className={cn('h-9 w-40 border-border bg-background text-sm text-foreground', triggerClassName)}>
           <SelectValue placeholder="Selecione o ano" />
         </SelectTrigger>
-        <SelectContent className="max-h-[216px]">
+        <SelectContent className="max-h-54">
           {yearOptions.map((year) => <SelectItem key={year} value={year}>{year}</SelectItem>)}
         </SelectContent>
       </Select>
@@ -270,8 +270,8 @@ function FeedDateFilterYearSelect({ className, triggerClassName, ...props }: Fee
   );
 }
 
-function FeedDateFilterMonthSelect({ className, triggerClassName, ...props }: FeedDateFilterSelectFieldProps) {
-  const { disabled, selectedYear, selectedMonth, availableMonths, setMonth } = useFeedDateFilter();
+function DateFilterMonthSelect({ className, triggerClassName, ...props }: DateFilterSelectFieldProps) {
+  const { disabled, selectedYear, selectedMonth, availableMonths, setMonth } = useDateFilter();
 
   return (
     <label {...props} className={cn('flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto', className)}>
@@ -280,7 +280,7 @@ function FeedDateFilterMonthSelect({ className, triggerClassName, ...props }: Fe
         <SelectTrigger aria-label="Mês" className={cn('h-9 w-40 border-border bg-background text-sm text-foreground', triggerClassName)}>
           <SelectValue placeholder="Selecione o mês" />
         </SelectTrigger>
-        <SelectContent className="max-h-[216px]">
+        <SelectContent className="max-h-54">
           {availableMonths.map(({ label, value }) => (
             <SelectItem key={value} value={value}>{label}</SelectItem>
           ))}
@@ -290,13 +290,13 @@ function FeedDateFilterMonthSelect({ className, triggerClassName, ...props }: Fe
   );
 }
 
-type FeedDateFilterDateInputProps = Omit<
+type DateFilterDateInputProps = Omit<
   ComponentProps<typeof Input>,
   'type' | 'value' | 'onChange' | 'disabled' | 'max' | 'required'
 >;
 
-function FeedDateFilterStartDateInput({ className, ...props }: FeedDateFilterDateInputProps) {
-  const { startDate, onStartDateChange, maxDate, disabled } = useFeedDateFilter();
+function DateFilterStartDateInput({ className, ...props }: DateFilterDateInputProps) {
+  const { startDate, onStartDateChange, maxDate, disabled } = useDateFilter();
 
   return (
     <label className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
@@ -315,8 +315,8 @@ function FeedDateFilterStartDateInput({ className, ...props }: FeedDateFilterDat
   );
 }
 
-function FeedDateFilterEndDateInput({ className, ...props }: FeedDateFilterDateInputProps) {
-  const { endDate, onEndDateChange, maxDate, disabled } = useFeedDateFilter();
+function DateFilterEndDateInput({ className, ...props }: DateFilterDateInputProps) {
+  const { endDate, onEndDateChange, maxDate, disabled } = useDateFilter();
 
   return (
     <label className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
@@ -335,14 +335,14 @@ function FeedDateFilterEndDateInput({ className, ...props }: FeedDateFilterDateI
   );
 }
 
-export interface FeedDateFilterApplyButtonProps extends Omit<ComponentProps<typeof Button>, 'type'> {}
+export interface DateFilterApplyButtonProps extends Omit<ComponentProps<typeof Button>, 'type'> {}
 
-function FeedDateFilterApplyButton({ children = 'Aplicar período', ...props }: FeedDateFilterApplyButtonProps) {
+function DateFilterApplyButton({ children = 'Aplicar período', ...props }: DateFilterApplyButtonProps) {
   return <Button {...props} type="submit">{children}</Button>;
 }
 
-function FeedDateFilterError({ children, className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  const { rangeError } = useFeedDateFilter();
+function DateFilterError({ children, className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
+  const { rangeError } = useDateFilter();
   if (!rangeError) return null;
 
   return (
@@ -352,15 +352,15 @@ function FeedDateFilterError({ children, className, ...props }: HTMLAttributes<H
   );
 }
 
-export const FeedDateFilter = {
-  Root: FeedDateFilterRoot,
-  Toolbar: FeedDateFilterToolbar,
-  Presets: FeedDateFilterPresets,
-  CustomRange: FeedDateFilterCustomRange,
-  YearSelect: FeedDateFilterYearSelect,
-  MonthSelect: FeedDateFilterMonthSelect,
-  StartDateInput: FeedDateFilterStartDateInput,
-  EndDateInput: FeedDateFilterEndDateInput,
-  ApplyButton: FeedDateFilterApplyButton,
-  Error: FeedDateFilterError,
+export const DateFilter = {
+  Root: DateFilterRoot,
+  Toolbar: DateFilterToolbar,
+  Presets: DateFilterPresets,
+  CustomRange: DateFilterCustomRange,
+  YearSelect: DateFilterYearSelect,
+  MonthSelect: DateFilterMonthSelect,
+  StartDateInput: DateFilterStartDateInput,
+  EndDateInput: DateFilterEndDateInput,
+  ApplyButton: DateFilterApplyButton,
+  Error: DateFilterError,
 };
