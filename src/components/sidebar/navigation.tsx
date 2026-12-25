@@ -97,7 +97,7 @@ function Item({ icon, label, active = false, title, className, onClick, ...props
       onClick={handleClick}
       className={cn(navigationItemVariants({ active, iconOnly: !navigation.expanded, mobile: navigation.mobile }), className)}
     >
-      <span className="flex shrink-0 items-center justify-center [&_svg]:size-[18px]">{icon}</span>
+      <span className="flex shrink-0 items-center justify-center [&_svg]:size-4.5">{icon}</span>
       {navigation.expanded ? <span className="min-w-0 truncate">{label}</span> : null}
     </Link>
   );

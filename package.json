@@ -1,6 +1,6 @@
 {
   "name": "@jekssz/im-ui",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": false,
   "description": "Shared UI components for jekssz Next.js applications",
   "license": "UNLICENSED",
