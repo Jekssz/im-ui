@@ -1,7 +1,7 @@
 ﻿import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../../lib/utils';
 
-export interface HeaderBrandProps extends HTMLAttributes<HTMLDivElement> {
+export interface HeaderBrandProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   brand: ReactNode;
   title?: ReactNode;
 }

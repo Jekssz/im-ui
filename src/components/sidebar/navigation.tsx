@@ -81,10 +81,11 @@ function Item({ icon, label, active = false, title, className, onClick, ...props
   const { setMobileOpen } = useSidebar();
   if (!navigation) throw new Error('Sidebar.Item must be rendered inside Sidebar.Navigation.');
 
+  const { mobile } = navigation;
   const labelText = typeof label === 'string' ? label : title;
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
-    if (navigation.mobile && !event.defaultPrevented) setMobileOpen(false);
+    if (mobile && !event.defaultPrevented) setMobileOpen(false);
   }
 
   return (
@@ -108,4 +109,3 @@ export const SidebarNavigation = {
   Item,
 };
 
-export type { SidebarGroupTitleProps, SidebarItemProps, SidebarNavigationProps };

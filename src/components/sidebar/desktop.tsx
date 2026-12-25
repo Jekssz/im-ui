@@ -78,4 +78,3 @@ export const SidebarDesktop = {
   CollapseButton,
 };
 
-export type { SidebarCollapseButtonProps };

@@ -85,4 +85,3 @@ export const SidebarMobile = {
   CloseButton: MobileCloseButton,
 };
 
-export type { SidebarMobileCloseButtonProps, SidebarMobileTriggerProps };

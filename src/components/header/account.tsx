@@ -16,7 +16,7 @@ import {
 import { Button } from '../primitives/button';
 import { cn } from '../../lib/utils';
 
-export interface HeaderAccountTriggerProps extends Omit<ComponentProps<typeof Button>, 'children' | 'aria-label'> {
+export interface HeaderAccountTriggerProps extends Omit<ComponentProps<typeof Button>, 'children' | 'aria-label' | 'name'> {
   name?: string | null;
   label?: string;
   children?: ReactNode;
