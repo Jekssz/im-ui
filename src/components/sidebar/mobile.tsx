@@ -20,7 +20,7 @@ function MobileRoot({ children, label = 'Navegação principal', className }: Si
       <DialogContent
         showCloseButton={false}
         className={cn(
-          'inset-y-0 left-0 h-dvh w-[280px] max-w-[calc(100%-2rem)] translate-x-0 translate-y-0 gap-0 overflow-y-auto rounded-none border-y-0 border-l-0 p-5 sm:max-w-[280px]',
+          'inset-y-0 left-0 h-dvh w-70 max-w-[calc(100%-2rem)] translate-x-0 translate-y-0 gap-0 overflow-y-auto rounded-none border-y-0 border-l-0 p-5 sm:max-w-70',
           className,
         )}
       >

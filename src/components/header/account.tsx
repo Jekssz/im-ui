@@ -39,7 +39,7 @@ function AccountTrigger({ name, label, children, className, ...props }: HeaderAc
         aria-label={accessibleLabel}
         className={cn('h-10 w-10 rounded-none border-primary bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/90', className)}
       >
-        {children ?? (name ? getInitials(name) : <UserRound aria-hidden="true" className="size-[18px]" />)}
+        {children ?? (name ? getInitials(name) : <UserRound aria-hidden="true" className="size-4.5" />)}
       </Button>
     </DialogTrigger>
   );
@@ -119,7 +119,7 @@ export const HeaderAccount = {
         aria-label={props['aria-label'] ?? 'Fechar menu da conta'}
         className={cn('h-10 w-10 rounded-none shrink-0 text-muted-foreground hover:bg-accent', className)}
       >
-        <X aria-hidden="true" className="size-[18px]" />
+        <X aria-hidden="true" className="size-4.5" />
       </Button>
     </DialogClose>
   ),
