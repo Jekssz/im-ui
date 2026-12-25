@@ -98,6 +98,98 @@ import { DataGrid } from "@jekssz/im-ui/data-grid";
 
 Os controles de busca, filtro e paginação usam `next/navigation`; o consumidor precisa renderizá-los dentro do roteador App do Next.js. Os primitivos internos do grid são empacotados junto com o componente.
 
+`PageStructure` oferece slots compostos para estruturar páginas: `Root`, `Header` e `Main`. Importe de `@jekssz/im-ui/page-structure`.
+
+```tsx
+import { PageStructure } from "@jekssz/im-ui/page-structure";
+
+<PageStructure.Root>
+  <PageStructure.Header title="Pedidos" description="Acompanhe os pedidos" backHref="/" />
+  <PageStructure.Main>{/* conteúdo da página */}</PageStructure.Main>
+</PageStructure.Root>
+```
+
+`Header` também segue a composição por slots e está disponível em `@jekssz/im-ui/header`. O consumidor fornece a marca, o título da página, o callback do menu móvel e o conteúdo/ações da conta, mantendo rotas e regras da aplicação fora do pacote.
+
+```tsx
+import { Header } from "@jekssz/im-ui/header";
+
+<Header.Root>
+  <Header.MenuButton onClick={openMenu} />
+  <Header.Brand brand="Minha marca" title={pageTitle} />
+  <Header.Account.Root>
+    <Header.Account.Trigger name={user?.name} />
+    <Header.Account.Content>
+      <Header.Account.Header>
+        <div>
+          <Header.Account.Title>Minha conta</Header.Account.Title>
+          <Header.Account.Description>Seus dados e configurações.</Header.Account.Description>
+        </div>
+        <Header.Account.CloseButton />
+      </Header.Account.Header>
+      <Header.Account.Body>
+        <Header.Account.Identity name={user?.name} email={user?.email} />
+        <Header.Account.Navigation>{/* links do consumidor */}</Header.Account.Navigation>
+      </Header.Account.Body>
+      <Header.Account.Footer>{/* ações do consumidor */}</Header.Account.Footer>
+    </Header.Account.Content>
+  </Header.Account.Root>
+</Header.Root>
+```
+
+`Sidebar` fornece slots para a navegação lateral desktop e móvel em `@jekssz/im-ui/sidebar`. O `Root` pode ser controlado por `collapsed` e `mobileOpen`; os itens recebem `href`, `label`, `icon` e `active` do consumidor, mantendo rotas e regras de acesso fora da biblioteca.
+
+```tsx
+import { Sidebar } from "@jekssz/im-ui/sidebar";
+
+<Sidebar.Root
+  collapsed={collapsed}
+  onCollapsedChange={setCollapsed}
+  mobileOpen={mobileOpen}
+  onMobileOpenChange={setMobileOpen}
+>
+  <Sidebar.Mobile.Trigger />
+  <Sidebar.Mobile.Root>
+    <Sidebar.Mobile.Header>
+      <Sidebar.Brand>{brand}</Sidebar.Brand>
+      <Sidebar.Mobile.CloseButton />
+    </Sidebar.Mobile.Header>
+    <Sidebar.Navigation.Root mobile>
+      {items.map((item) => <Sidebar.Navigation.Item key={item.href} {...item} />)}
+    </Sidebar.Navigation.Root>
+    <Sidebar.Footer compact={false}>{mobileFooter}</Sidebar.Footer>
+  </Sidebar.Mobile.Root>
+
+  <Sidebar.Desktop.Root>
+    <Sidebar.Desktop.Header>
+      {!collapsed ? <Sidebar.Brand>{brand}</Sidebar.Brand> : null}
+      <Sidebar.Desktop.CollapseButton />
+    </Sidebar.Desktop.Header>
+    <Sidebar.Navigation.Root>
+      {items.map((item) => <Sidebar.Navigation.Item key={item.href} {...item} />)}
+    </Sidebar.Navigation.Root>
+    <Sidebar.Footer>{desktopFooter}</Sidebar.Footer>
+  </Sidebar.Desktop.Root>
+</Sidebar.Root>
+```
+
+`DevFooter` oferece slots para compor um rodapé de atribuição em `@jekssz/im-ui/dev-footer`. O SVG da marca Impuls Lab está incluído localmente no pacote, então o consumidor não precisa configurar um domínio de imagem remoto:
+
+```tsx
+import { DevFooter } from "@jekssz/im-ui/dev-footer";
+
+<DevFooter.Root>
+  <DevFooter.Content>
+    <span>Feito com muito</span>
+    <DevFooter.CupIcon />
+    <span>por</span>
+    <DevFooter.Link href="https://www.impulslab.com.br" aria-label="Visitar o site da Impuls Lab">
+      <DevFooter.ImpulsLabLogo />
+    </DevFooter.Link>
+  </DevFooter.Content>
+</DevFooter.Root>
+```
+
 O seletor de período reutilizável está disponível em `@jekssz/im-ui/date-filter/date-filter` como `DateFilter`, seguindo o padrão de componentes compostos. O `Root` recebe as opções de período, datas controladas, data máxima e callbacks; seus filhos definem a composição da barra e do intervalo personalizado:
 
 ```tsx
