@@ -6,6 +6,7 @@
 - Ele contém somente componentes compartilhados entre monorepos independentes. Não mova as aplicações consumidoras para este repositório.
 - `playground/` é apenas um app local Next.js de demonstração e nunca deve entrar no tarball.
 - O pacote usa pnpm; `pnpm-workspace.yaml` inclui a raiz e `playground/`. O playground consome `@jekssz/im-ui` via `workspace:*` e importa o `dist` compilado.
+- Consulte [ARCHITECTURE.md](./ARCHITECTURE.md) para os padrões de arquitetura e composição de componentes do projeto.
 
 ## Comandos
 

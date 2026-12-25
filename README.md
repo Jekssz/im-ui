@@ -19,6 +19,8 @@ No playground, acesse `/data-grid` para experimentar busca, filtro, seleção e 
 
 Componentes ficam em `src/components`, hooks em `src/hooks` e utilitários em `src/lib`. Os subpaths públicos seguem o nome do arquivo, por exemplo `@jekssz/im-ui/modal`, `@jekssz/im-ui/alert` e `@jekssz/im-ui/page-shell`. Imports entre arquivos do pacote devem ser relativos.
 
+Consulte [ARCHITECTURE.md](./ARCHITECTURE.md) para os padrões de arquitetura, composição de componentes, estilos e exports públicos.
+
 Cada componente deve ter seu subpath público resolvido em `package.json`. Componentes organizados em pastas usam exports explícitos para seus arquivos compilados e declarações, como `@jekssz/im-ui/data-grid`.
 
 ## Tema e CSS no consumidor
@@ -95,6 +97,39 @@ import { DataGrid } from "@jekssz/im-ui/data-grid";
 ```
 
 Os controles de busca, filtro e paginação usam `next/navigation`; o consumidor precisa renderizá-los dentro do roteador App do Next.js. Os primitivos internos do grid são empacotados junto com o componente.
+
+O seletor de período reutilizável está disponível em `@jekssz/im-ui/feed/date-filter` como `FeedDateFilter`, seguindo o padrão de componentes compostos. O `Root` recebe as opções de período, datas controladas, data máxima e callbacks; seus filhos definem a composição da barra e do intervalo personalizado:
+
+```tsx
+import { FeedDateFilter } from "@jekssz/im-ui/feed/date-filter";
+
+<FeedDateFilter.Root
+  ariaLabel="Período do feed"
+  options={options}
+  selectedPreset={selectedPreset}
+  customPreset="custom"
+  onPresetChange={setSelectedPreset}
+  startDate={startDate}
+  endDate={endDate}
+  onStartDateChange={setStartDate}
+  onEndDateChange={setEndDate}
+  onApply={applyRange}
+  maxDate={maxDate}
+  minYear={2022}
+>
+  <FeedDateFilter.Toolbar className="flex flex-wrap items-center justify-between gap-3">
+    <FeedDateFilter.Presets />
+  </FeedDateFilter.Toolbar>
+  <FeedDateFilter.CustomRange>
+    <FeedDateFilter.YearSelect />
+    <FeedDateFilter.MonthSelect />
+    <FeedDateFilter.StartDateInput />
+    <FeedDateFilter.EndDateInput />
+    <FeedDateFilter.ApplyButton />
+    <FeedDateFilter.Error />
+  </FeedDateFilter.CustomRange>
+</FeedDateFilter.Root>
+```
 
 ## Instalação e autenticação
 
