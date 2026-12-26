@@ -73,8 +73,8 @@
     "build": "tsc -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc --noEmit",
-    "prepack": "pnpm build",
-    "playground": "pnpm build && concurrently -k -n ui,next \"pnpm dev\" \"pnpm --dir playground dev\""
+    "prepack": "yarn build",
+    "playground": "yarn build && concurrently -k -n ui,next \"yarn dev\" \"yarn workspace im-ui-playground dev\""
   },
   "peerDependencies": {
     "next": ">=14",
@@ -106,5 +106,8 @@
     "react-aria-components": "^1.23.0",
     "tailwind-merge": "^3.0.2"
   },
-  "packageManager": "yarn@4.18.0"
+  "packageManager": "yarn@4.18.0",
+  "workspaces": [
+    "playground"
+  ]
 }

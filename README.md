@@ -4,16 +4,16 @@ Pacote privado de componentes compartilhados para aplicações Next.js, shadcn/u
 
 ## Desenvolvimento
 
-Requisitos: Node.js 20 ou posterior e pnpm 9 ou posterior.
+Requisitos: Node.js 20 ou posterior e Yarn 4 via Corepack, fixado em `packageManager`.
 
 ```sh
-pnpm install
-pnpm typecheck
-pnpm build
-pnpm --dir playground build
+yarn install
+yarn typecheck
+yarn build
+yarn workspace im-ui-playground build
 ```
 
-`pnpm playground` faz um build inicial do pacote e inicia o watch do TypeScript junto com `next dev`. O playground importa `@jekssz/im-ui` como consumidor, através dos arquivos compilados em `dist`.
+`yarn playground` faz um build inicial do pacote e inicia o watch do TypeScript junto com `next dev`. O playground importa `@jekssz/im-ui` como consumidor, através dos arquivos compilados em `dist`.
 
 No playground, acesse `/data-grid` para experimentar busca, filtro, seleção e paginação com dados fictícios.
 
@@ -227,60 +227,36 @@ import { DateFilter } from "@jekssz/im-ui/date-filter/date-filter";
 
 Configure o registry no projeto consumidor, sem salvar tokens no repositório. O token deve ter acesso de leitura ao GitHub Packages e ficar na configuração local/CI do usuário.
 
-### pnpm / npm
+### Yarn 4
 
-No `.npmrc` do projeto (sem token):
-
-```ini
-@jekssz:registry=https://npm.pkg.github.com
-```
-
-Configure `NODE_AUTH_TOKEN` na sessão ou no secret do CI. Uma configuração local de usuário pode associar o token ao host do GitHub Packages:
-
-```ini
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-Instale com:
-
-```sh
-pnpm add @jekssz/im-ui
-# ou
-npm install @jekssz/im-ui
-```
-
-### Yarn Berry (2+)
-
-No `.yarnrc.yml` do projeto:
+No `.yarnrc.yml` do projeto consumidor, configure o registry e a variável de ambiente do token, sem salvar o valor do token no repositório:
 
 ```yaml
 npmScopes:
   jekssz:
     npmRegistryServer: "https://npm.pkg.github.com"
     npmAlwaysAuth: true
+    npmAuthToken: "${NODE_AUTH_TOKEN}"
 ```
 
-Configure `npmAuthToken` em arquivo de configuração do usuário/CI ou variável de ambiente, sem commitar o valor:
+Defina `NODE_AUTH_TOKEN` no ambiente local ou no secret do CI com permissão de leitura ao GitHub Packages. Instale o pacote com:
 
-```yaml
-npmAuthToken: "${NODE_AUTH_TOKEN}"
+```sh
+yarn add @jekssz/im-ui
 ```
-
-Instale com `yarn add @jekssz/im-ui`.
-
 ## Versionamento e publicação
 
 Atualize `version` no `package.json` seguindo SemVer e registre as mudanças no sistema de release adotado pelo time. Para validar o conteúdo antes de publicar:
 
 ```sh
-pnpm build
-pnpm pack --dry-run
+yarn build
+yarn pack --dry-run
 ```
 
 O pacote publica em `https://npm.pkg.github.com` usando `publishConfig`. Configure `NODE_AUTH_TOKEN` com permissão de escrita no ambiente do mantenedor e publique manualmente:
 
 ```sh
-pnpm publish
+yarn npm publish
 ```
 
 O lifecycle `prepack` compila `dist` automaticamente. O tarball inclui apenas `dist`, `package.json`, `README.md` e `LICENSE`.

@@ -5,18 +5,18 @@
 - Este repositório é o pacote compartilhado privado `@jekssz/im-ui`, publicado no GitHub Packages sob o usuário/owner GitHub `jekssz`.
 - Ele contém somente componentes compartilhados entre monorepos independentes. Não mova as aplicações consumidoras para este repositório.
 - `playground/` é apenas um app local Next.js de demonstração e nunca deve entrar no tarball.
-- O pacote usa pnpm; `pnpm-workspace.yaml` inclui a raiz e `playground/`. O playground consome `@jekssz/im-ui` via `workspace:*` e importa o `dist` compilado.
+- O pacote usa Yarn 4 via Corepack; `package.json` inclui a raiz e `playground/` no workspace. O playground consome `@jekssz/im-ui` via `workspace:*` e importa o `dist` compilado.
 - Consulte [ARCHITECTURE.md](./ARCHITECTURE.md) para os padrões de arquitetura e composição de componentes do projeto.
 
 ## Comandos
 
-- `pnpm install`: instalar dependências do workspace.
-- `pnpm typecheck`: verificar tipos do pacote.
-- `pnpm build`: compilar `src/` para `dist/`, incluindo declarações TypeScript.
-- `pnpm --dir playground build`: validar o build de produção do playground.
-- `pnpm playground`: fazer o build inicial e iniciar em paralelo o `tsc --watch` e `next dev`.
-- `pnpm pack --dry-run`: conferir o conteúdo do tarball; deve conter `dist`, `package.json` e documentação/licença, sem `playground`, fontes ou arquivos de desenvolvimento.
-- Não publicar sem pedido explícito. O lifecycle `prepack` executa o build.
+- `yarn install`: instalar dependências do workspace.
+- `yarn typecheck`: verificar tipos do pacote.
+- `yarn build`: compilar `src/` para `dist/`, incluindo declarações TypeScript.
+- `yarn workspace im-ui-playground build`: validar o build de produção do playground.
+- `yarn playground`: fazer o build inicial e iniciar em paralelo o `tsc --watch` e `next dev`.
+- `yarn pack --dry-run`: conferir o conteúdo do tarball; deve conter `dist`, `package.json` e documentação/licença, sem `playground`, fontes ou arquivos de desenvolvimento.
+- Não publicar sem pedido explícito. O lifecycle `prepack` executa `yarn build`; publique com `yarn npm publish` usando `NODE_AUTH_TOKEN`.
 
 ## Organização e exports
 
@@ -39,8 +39,8 @@
 
 ## Consumidores e publicação
 
-- Registry: `https://npm.pkg.github.com`; `.npmrc` mapeia `@jekssz` para esse registry.
-- Nunca grave tokens no repositório. Consumidores configuram token de leitura no ambiente do usuário/CI (`NODE_AUTH_TOKEN`) e credenciais em `.npmrc`/`.yarnrc.yml` fora do controle de versão.
+- Registry: `https://npm.pkg.github.com`; `.yarnrc.yml` mapeia o escopo `@jekssz` para esse registry.
+- Nunca grave tokens no repositório. Consumidores configuram token de leitura no ambiente do usuário/CI (`NODE_AUTH_TOKEN`) e credenciais em `.yarnrc.yml` fora do controle de versão.
 - `react`, `react-dom`, `next` e `tailwindcss` são peer dependencies e também dev dependencies para desenvolvimento/build.
 - Ao alterar componentes, exports, tokens, instalação ou scripts, atualize `README.md` e esta memória de projeto quando necessário.
 - Antes de considerar uma mudança pronta para release, rode typecheck, build do pacote, build do playground e conferência do tarball. O pacote não foi publicado por este trabalho.
