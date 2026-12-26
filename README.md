@@ -23,6 +23,25 @@ Consulte [ARCHITECTURE.md](./ARCHITECTURE.md) para os padrões de arquitetura, c
 
 Cada componente deve ter seu subpath público resolvido em `package.json`. Componentes organizados em pastas usam exports explícitos para seus arquivos compilados e declarações, como `@jekssz/im-ui/data-grid`.
 
+## Tabs
+
+Use o componente como composição: `Tabs.Root` controla o estado, enquanto `Tabs.List`, `Tabs.Trigger` e `Tabs.Content` definem a interface.
+
+```tsx
+import { Tabs } from "@jekssz/im-ui/tabs";
+
+<Tabs.Root defaultValue="account">
+  <Tabs.List variant="line">
+    <Tabs.Trigger value="account">Conta</Tabs.Trigger>
+    <Tabs.Trigger value="security">Segurança</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="account">Configurações da conta</Tabs.Content>
+  <Tabs.Content value="security">Configurações de segurança</Tabs.Content>
+</Tabs.Root>
+```
+
+Passe `navigation` para `Tabs.Root` para exibir controles de navegação na lista quando houver mais de uma aba.
+
 ## Tema e CSS no consumidor
 
 O consumidor importa Tailwind v4 e define `@source` para o pacote instalado para que Tailwind encontre as classes dos componentes:

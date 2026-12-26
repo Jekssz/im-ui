@@ -37,12 +37,12 @@ function useTabsContext() {
 // Tabs Root
 // -----------------------------------------------------------------------------
 
-interface TabsProps
+export interface TabsRootProps
   extends React.ComponentProps<typeof TabsPrimitive.Root> {
   navigation?: boolean
 }
 
-function Tabs({
+function TabsRoot({
   className,
   orientation = "horizontal",
   navigation = false,
@@ -50,7 +50,7 @@ function Tabs({
   defaultValue,
   onValueChange,
   ...props
-}: TabsProps) {
+}: TabsRootProps) {
   const [internalValue, setInternalValue] = React.useState(defaultValue)
 
   const currentValue = value ?? internalValue
@@ -122,7 +122,7 @@ const tabsListVariants = cva(
   }
 )
 
-interface TabsListProps
+export interface TabsListProps
   extends React.ComponentProps<typeof TabsPrimitive.List>,
     VariantProps<typeof tabsListVariants> {}
 
@@ -315,8 +315,16 @@ function TabsContent({
 // Exports
 // -----------------------------------------------------------------------------
 
+const Tabs = Object.assign(TabsRoot, {
+  Root: TabsRoot,
+  List: TabsList,
+  Trigger: TabsTrigger,
+  Content: TabsContent,
+})
+
 export {
   Tabs,
+  TabsRoot,
   TabsList,
   TabsTrigger,
   TabsContent,
