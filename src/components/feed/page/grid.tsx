@@ -1,8 +1,6 @@
 import { cn } from "../../../lib/utils";
 
-export interface Props extends React.HTMLAttributes<HTMLDivElement> {
-    name: string;
-}
+export interface Props extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const Grid: React.FC<Props> = ({ children, name, className, ...props }) => {
   return (
