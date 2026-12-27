@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react"
 import { Pin, Search, X } from "lucide-react"
 import { cn } from "../lib/utils"
+import { Button } from "./primitives/button"
 
 export type SearchFieldOption<T extends string = string> = {
   value: T
@@ -133,8 +134,10 @@ export function SearchField<T extends string>({
             setOpened(true)
             inputRef.current?.focus()
           }}
-          className="absolute inset-0 z-10 cursor-pointer rounded-md hover:bg-accent hover:text-accent-foreground"
-        />
+          className="absolute inset-0 flex items-center justify-center z-10 h-10 w-10 cursor-pointer rounded-md outline-none hover:border-neutral-700 border-neutral-700 border bg-background shadow-xs hover:bg-accent"
+        >
+          <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+        </button>
       )}
       <div className="flex h-10 items-center gap-2 overflow-hidden rounded-md border bg-background px-2.75 focus-within:border-foreground">
         <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
