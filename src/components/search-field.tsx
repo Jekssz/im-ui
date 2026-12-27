@@ -133,7 +133,7 @@ export function SearchField<T extends string>({
             setOpened(true)
             inputRef.current?.focus()
           }}
-          className="absolute inset-0 z-10 cursor-pointer rounded-md hover:bg-muted/50"
+          className="absolute inset-0 z-10 cursor-pointer rounded-md hover:bg-accent hover:text-accent-foreground"
         />
       )}
       <div className="flex h-10 items-center gap-2 overflow-hidden rounded-md border bg-background px-2.75 focus-within:border-foreground">
@@ -208,7 +208,7 @@ export function SearchField<T extends string>({
                     onPinnedChange(pinned === option.value ? undefined : option.value)
                   }}
                   className={cn(
-                    "ml-auto shrink-0 opacity-0 group-hover:opacity-100",
+                    "ml-auto shrink-0 opacity-0 group-hover:opacity-100 hover:bg-accent hover:text-accent-foreground",
                     pinned === option.value && "opacity-100"
                   )}
                 >
