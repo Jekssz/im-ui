@@ -28,7 +28,7 @@ export function SelectHorizontal<T extends string>({
 }: SelectHorizontalProps<T>) {
   const name = useId()
   const rowRef = useRef<HTMLDivElement>(null)
-  const [clipPath, setClipPath] = useState("inset(0 100% 0 0 round 6px)")
+  const [clipPath, setClipPath] = useState("inset(0 100% 0 0)")
   const [animate, setAnimate] = useState(false)
 
   // Mede o item selecionado, pois cada rótulo tem uma largura diferente
@@ -38,11 +38,13 @@ export function SelectHorizontal<T extends string>({
 
     const measure = () => {
       const selected = row.querySelector<HTMLElement>("label:has(input:checked)")
-      if (!selected) return setClipPath("inset(0 100% 0 0 round 6px)")
+      if (!selected) return setClipPath("inset(0 100% 0 0)")
 
       const left = selected.offsetLeft
       const right = row.offsetWidth - left - selected.offsetWidth
-      setClipPath(`inset(0 ${right}px 0 ${left}px round 6px)`)
+      // Usa o mesmo raio que o tema aplicou no item
+      const radius = getComputedStyle(selected).borderTopLeftRadius
+      setClipPath(`inset(0 ${right}px 0 ${left}px round ${radius})`)
     }
 
     measure()
@@ -85,7 +87,6 @@ export function SelectHorizontal<T extends string>({
           </label>
         ))}
 
-        {/* Cópia com cores invertidas: o texto muda de cor junto com o indicador */}
         <div
           aria-hidden
           className={cn(
