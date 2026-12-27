@@ -266,7 +266,7 @@ function DateFilterRoot<Preset extends string, ComparisonPreset extends string =
 }
 
 function DateFilterToolbar({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn('flex flex-wrap gap-2 items-center', className)} />;
+  return <div {...props} className={cn('flex flex-col items-stretch gap-2 sm:flex-row', className)} />;
 }
 
 export type DateFilterPresetsProps = HTMLAttributes<HTMLDivElement>;
@@ -414,18 +414,18 @@ function DateFilterComparisonSelect({ className, triggerClassName, ...props }: D
 
   // É um <label> para manter o mesmo tipo de props dos outros selects.
   return (
-    <label {...props} className={cn('block min-w-64', className)}>
+    <label {...props} className={cn('flex w-full shrink-0 sm:w-64', className)}>
       <Select value={preset} disabled={disabled} onValueChange={changePreset}>
         <SelectTrigger
           aria-label="Comparar com"
-          className={cn('h-12! w-full rounded-none border-border bg-background text-sm font-normal text-muted-foreground', triggerClassName)}
+          className={cn('h-full! min-h-9 w-full rounded-none border-border bg-background text-xs font-medium text-muted-foreground', triggerClassName)}
         >
           <span className="shrink-0">Comparar com:</span>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
           {options.map(({ value, label }) => (
-            <SelectItem className="h-10 text-sm" key={value} value={value}>{label}</SelectItem>
+            <SelectItem className="h-9 text-xs" key={value} value={value}>{label}</SelectItem>
           ))}
         </SelectContent>
       </Select>
