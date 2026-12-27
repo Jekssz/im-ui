@@ -414,7 +414,7 @@ function DateFilterComparisonSelect({ className, triggerClassName, ...props }: D
 
   // É um <label> para manter o mesmo tipo de props dos outros selects.
   return (
-    <label {...props} className={cn('flex w-full shrink-0 sm:w-64', className)}>
+    <label {...props} className={cn('flex shrink-0 w-fit', className)}>
       <Select value={preset} disabled={disabled} onValueChange={changePreset}>
         <SelectTrigger
           aria-label="Comparar com"
