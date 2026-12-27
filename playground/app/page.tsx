@@ -7,6 +7,8 @@ import { Modal } from "@jekssz/im-ui/modal";
 import { PageShell } from "@jekssz/im-ui/page-shell";
 import { Download } from "lucide-react";
 import { ExpandableButton } from "@jekssz/im-ui/expandable-button";
+import { Tabs } from '@jekssz/im-ui/nav-tabs';
+
 
 import { SearchField } from "@jekssz/im-ui/search-field";
 
@@ -27,6 +29,22 @@ export default function Home() {
         title="UI Core Playground"
         actions={<button className="rounded-md border px-3 py-2 text-sm" onClick={() => setDark(!dark)}>Tema {dark ? "claro" : "escuro"}</button>}
       >
+        <div>
+          <Tabs.Root defaultValue="export" className="mt-7">
+            <div className="flex items-center gap-2 border-b border-neutral-200">
+              <Tabs.List aria-label="Operações de dados">
+                <Tabs.Trigger value="export">Exportar dados</Tabs.Trigger>
+                <Tabs.Trigger value="import">Importar dados</Tabs.Trigger>
+              </Tabs.List>
+              <Tabs.Previous />
+              <Tabs.Next />
+            </div>
+
+            <Tabs.Content value="export">{/* bloco de exportação */}</Tabs.Content>
+            <Tabs.Content value="import">{/* bloco de importação */}</Tabs.Content>
+          </Tabs.Root>
+        </div>
+
         <ExpandableButton icon={<Download />} content="hover" variant="outline">Exportar</ExpandableButton>
         <div className="space-y-6">
           <section className="space-y-3">
