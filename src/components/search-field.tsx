@@ -120,7 +120,8 @@ export function SearchField<T extends string>({
   return (
     <div
       className={cn(
-        "relative w-full min-w-10 max-w-md text-sm transition-[max-width] border duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        "relative w-full min-w-10 max-w-md text-sm transition-[max-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        !collapsed && "border",
         className,
         collapsed && "max-w-10"
       )}
