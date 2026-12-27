@@ -7,7 +7,7 @@ export interface PageStructureMainProps extends HTMLAttributes<HTMLElement> {
 
 export function PageStructureMain({ children, className, ...props }: PageStructureMainProps) {
   return (
-    <main {...props} className={cn('w-full px-5 py-8 sm:px-8', className)}>
+    <main {...props} className={cn('w-full px-5 py-8 sm:px-8 [&>section]:mb-4', className)}>
       {children}
     </main>
   );
