@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Alert } from "@jekssz/im-ui/alert";
 import { Modal } from "@jekssz/im-ui/modal";
 import { PageShell } from "@jekssz/im-ui/page-shell";
+import { Download } from "lucide-react";
+import { ExpandableButton } from "@jekssz/im-ui/expandable-button";
 
 import { SearchField } from "@jekssz/im-ui/search-field";
 
@@ -25,6 +27,7 @@ export default function Home() {
         title="UI Core Playground"
         actions={<button className="rounded-md border px-3 py-2 text-sm" onClick={() => setDark(!dark)}>Tema {dark ? "claro" : "escuro"}</button>}
       >
+        <ExpandableButton icon={<Download />} content="hover" variant="outline">Exportar</ExpandableButton>
         <div className="space-y-6">
           <section className="space-y-3">
             <h2 className="text-lg font-medium">Alert</h2>
