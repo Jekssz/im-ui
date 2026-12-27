@@ -120,7 +120,7 @@ export function SearchField<T extends string>({
   return (
     <div
       className={cn(
-        "relative w-full min-w-10 max-w-md text-sm transition-[max-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        "relative w-full min-w-10 max-w-md text-sm transition-[max-width] border duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         className,
         collapsed && "max-w-10"
       )}
@@ -151,7 +151,7 @@ export function SearchField<T extends string>({
           aria-activedescendant={expanded ? `${listId}-${active}` : undefined}
           autoComplete="off"
           className={cn(
-            "min-w-0 flex-1 bg-transparent outline-none transition-opacity border placeholder:text-muted-foreground",
+            "min-w-0 flex-1 bg-transparent outline-none transition-opacity placeholder:text-muted-foreground",
             collapsed && "opacity-0"
           )}
           placeholder={placeholder}
