@@ -1,5 +1,5 @@
 'use client';
-
+import { SelectHorizontal } from '../select-horizontal';
 import { createContext, useContext, useState, type FormEvent, type FormHTMLAttributes, type HTMLAttributes } from 'react';
 import type { ComponentProps } from 'react';
 import { cva } from 'class-variance-authority';
@@ -199,36 +199,19 @@ function DateFilterToolbar({ className, ...props }: HTMLAttributes<HTMLDivElemen
   return <div {...props} className={cn(className)} />;
 }
 
-export interface DateFilterPresetsProps extends HTMLAttributes<HTMLDivElement> {
-  buttonClassName?: string;
-}
+export type DateFilterPresetsProps = HTMLAttributes<HTMLDivElement>;
 
-function DateFilterPresets({ className, buttonClassName, ...props }: DateFilterPresetsProps) {
+function DateFilterPresets({ className, ...props }: DateFilterPresetsProps) {
   const { ariaLabel, options, selectedPreset, onPresetChange } = useDateFilter();
 
   return (
-    <div
-      {...props}
-      role="group"
-      aria-label={ariaLabel}
-      className={cn('flex flex-wrap gap-2', className)}
-    >
-      {options.map(({ value, label }) => {
-        const selected = selectedPreset === value;
-
-        return (
-          <Button
-            key={value}
-            type="button"
-            variant={selected ? 'default' : 'outline'}
-            aria-pressed={selected}
-            onClick={() => onPresetChange(value)}
-            className={cn(presetButtonVariants({ active: selected }), buttonClassName)}
-          >
-            {label}
-          </Button>
-        );
-      })}
+    <div {...props} className={cn('min-w-0', className)}>
+      <SelectHorizontal
+        label={ariaLabel}
+        options={options}
+        value={selectedPreset}
+        onValueChange={onPresetChange}
+      />
     </div>
   );
 }

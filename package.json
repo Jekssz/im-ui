@@ -33,7 +33,7 @@
       "import": "./dist/components/data-grid/data-grid.js",
       "default": "./dist/components/data-grid/data-grid.js"
     },
-    "./date-filter/date-filter": {
+    "./date-filter": {
       "types": "./dist/components/date-filter/date-filter.d.ts",
       "import": "./dist/components/date-filter/date-filter.js",
       "default": "./dist/components/date-filter/date-filter.js"

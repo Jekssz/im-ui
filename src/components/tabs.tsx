@@ -321,12 +321,3 @@ const Tabs = Object.assign(TabsRoot, {
   Trigger: TabsTrigger,
   Content: TabsContent,
 })
-
-export {
-  Tabs,
-  TabsRoot,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  tabsListVariants,
-}

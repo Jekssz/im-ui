@@ -117,6 +117,33 @@ import { DataGrid } from "@jekssz/im-ui/data-grid";
 
 Os controles de busca, filtro e paginação usam `next/navigation`; o consumidor precisa renderizá-los dentro do roteador App do Next.js. Os primitivos internos do grid são empacotados junto com o componente.
 
+## Feed.Chart.List
+
+`Feed.Chart.List` é uma tabela genérica composta para listas de visualização de dados. Ela recebe linhas e renderizadores por props; ordenação e paginação local são controladas pela composição. O consumidor controla a visibilidade e fornece callbacks para ler/salvar preferências. O componente não busca dados nem acessa rotas ou armazenamento.
+
+```tsx
+import { Feed } from "@jekssz/im-ui/feed";
+
+<Feed.Chart.List.Root
+  rows={rows}
+  columns={columns}
+  getRowId={(row) => row.id}
+  defaultSort={{ columnId: "name", direction: "asc" }}
+  pageSize={10}
+  hiddenColumnIds={hiddenColumnIds}
+  onHiddenColumnIdsChange={saveHiddenColumnIds}
+  loading={loading}
+  loadingMessage="Carregando registros…"
+  emptyMessage="Nenhum registro encontrado."
+>
+  <Feed.Chart.List.ColumnVisibility />
+  <Feed.Chart.List.Table />
+  <Feed.Chart.List.Pagination itemLabel="registros" />
+</Feed.Chart.List.Root>
+```
+
+Cada coluna define `id`, `label` e `renderCell`; `compare` habilita ordenação e recebe o comparador específico do consumidor. `pageSize` define paginação client-side. `sort`, `page`, callbacks e `resetKey` podem controlar/ajustar o estado. Para persistir visibilidade, o consumidor carrega e grava `hiddenColumnIds` em seu serviço.
+
 `PageStructure` oferece slots compostos para estruturar páginas: `Root`, `Header` e `Main`. Importe de `@jekssz/im-ui/page-structure`.
 
 ```tsx

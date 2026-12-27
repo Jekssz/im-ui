@@ -30,6 +30,8 @@ Novos componentes devem seguir o **Compound Components Pattern (Padrão de Compo
 </DataGrid.Root>
 ```
 
+`Feed.Chart.List` é outra composição pública para tabelas de visualização de dados. Ela recebe linhas e colunas genéricas e callbacks do consumidor. Busca de dados, formatação e adaptadores de persistência não pertencem ao componente. Sua API é independente do `DataGrid`, que mantém os controles associados à URL e seleção existentes.
+
 - Mantenha estado compartilhado no `Root` ou em um provider privado à composição; as partes relacionadas acessam esse estado pelo contexto.
 - Faça hooks de contexto falharem explicitamente quando usados fora do `Root` correspondente.
 - Prefira composição com `children` e props/slots a APIs monolíticas ou a decisões de negócio dentro do componente.

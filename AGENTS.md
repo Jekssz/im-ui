@@ -26,7 +26,7 @@
 - Exports públicos usam subpaths derivados dos arquivos: `@jekssz/im-ui/modal`, `@jekssz/im-ui/alert` e `@jekssz/im-ui/page-shell`.
 - Cada componente deve ter seu subpath público resolvido em `package.json`. Para componentes em pastas, configure um export explícito que aponte para os arquivos compilados e suas declarações, como `@jekssz/im-ui/data-grid`.
 - Preserve diretivas como `"use client"` nos módulos client (por exemplo, Modal baseado em Radix Dialog).
-- Componentes atuais: `Modal` controlado (`open`, `onOpenChange`, `title`, `description?`, `children`, `className?`, `contentProps?`); `Alert` com variantes `default`, `destructive`, `success`; `PageShell` com `title`, `actions?`, `children`, `className?`.
+- Componentes atuais: `Modal` controlado (`open`, `onOpenChange`, `title`, `description?`, `children`, `className?`, `contentProps?`); `Alert` com variantes `default`, `destructive`, `success`; `PageShell` com `title`, `actions?`, `children`, `className?`; `Feed.Chart.List` genérico e controlável, sem dependência de dados ou persistência do consumidor.
 - Para novas variantes, prefira props/slots e `class-variance-authority`. Não incluir API, regras de negócio ou rotas próprias dos consumidores.
 
 ## Estilos e tema
