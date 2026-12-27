@@ -1,8 +1,8 @@
 'use client';
-import { SelectHorizontal } from '../select-horizontal';
 import { createContext, useContext, useState, type FormEvent, type FormHTMLAttributes, type HTMLAttributes } from 'react';
 import type { ComponentProps } from 'react';
 import { cva } from 'class-variance-authority';
+import { SelectHorizontal } from '../select-horizontal';
 import { Button } from '../primitives/button';
 import { Input } from '../primitives/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../primitives/select';
@@ -51,7 +51,19 @@ export type DateFilterOption<Preset extends string> = {
   label: string;
 };
 
-export interface DateFilterProps<Preset extends string> extends HTMLAttributes<HTMLDivElement> {
+export interface DateFilterComparison<Preset extends string> {
+  options: readonly DateFilterOption<Preset>[];
+  preset: Preset;
+  customPreset: Preset;
+  onPresetChange: (preset: Preset) => void;
+  onApply: (range: DateFilterRange) => void;
+  initialRange?: DateFilterRange;
+}
+
+export interface DateFilterProps<
+  Preset extends string,
+  ComparisonPreset extends string = string,
+> extends HTMLAttributes<HTMLDivElement> {
   ariaLabel: string;
   options: readonly DateFilterOption<Preset>[];
   selectedPreset: Preset;
@@ -65,6 +77,18 @@ export interface DateFilterProps<Preset extends string> extends HTMLAttributes<H
   maxDate: string;
   minYear?: number;
   disabled?: boolean;
+  comparison?: DateFilterComparison<ComparisonPreset>;
+}
+
+interface ComparisonContextValue {
+  options: readonly DateFilterOption<string>[];
+  preset: string;
+  customPreset: string;
+  changePreset: (value: string) => void;
+  range: DateFilterRange;
+  setDate: (field: keyof DateFilterRange, value: string) => void;
+  submit: (event: FormEvent<HTMLFormElement>) => void;
+  error: string;
 }
 
 interface DateFilterContextValue {
@@ -88,6 +112,7 @@ interface DateFilterContextValue {
   setMonth: (month: string) => void;
   handleSubmit: (event: FormEvent<HTMLFormElement>) => void;
   rangeError: string;
+  comparison: ComparisonContextValue | null;
 }
 
 const DateFilterContext = createContext<DateFilterContextValue | null>(null);
@@ -98,7 +123,13 @@ function useDateFilter() {
   return context;
 }
 
-function DateFilterRoot<Preset extends string>({
+function useComparison() {
+  const { comparison, disabled, maxDate } = useDateFilter();
+  if (!comparison) throw new Error('Pass the `comparison` prop to DateFilter.Root.');
+  return { ...comparison, disabled, maxDate };
+}
+
+function DateFilterRoot<Preset extends string, ComparisonPreset extends string = string>({
   ariaLabel,
   options,
   selectedPreset,
@@ -112,13 +143,18 @@ function DateFilterRoot<Preset extends string>({
   maxDate,
   minYear = 2022,
   disabled = false,
+  comparison,
   className = 'space-y-3',
   children,
   ...rootProps
-}: DateFilterProps<Preset>) {
+}: DateFilterProps<Preset, ComparisonPreset>) {
   const [rangeError, setRangeError] = useState('');
   const [selectedYear, setSelectedYear] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('');
+  const [comparisonRange, setComparisonRange] = useState<DateFilterRange>(
+    comparison?.initialRange ?? { startDate: '', endDate: '' },
+  );
+  const [comparisonError, setComparisonError] = useState('');
   const currentYear = Number(maxDate.slice(0, 4));
   const yearOptions = Array.from(
     { length: Math.max(0, currentYear - minYear + 1) },
@@ -163,6 +199,39 @@ function DateFilterRoot<Preset extends string>({
     onApply({ startDate, endDate });
   }
 
+  const comparisonValue: ComparisonContextValue | null = comparison
+    ? {
+        options: comparison.options,
+        preset: comparison.preset,
+        customPreset: comparison.customPreset,
+        range: comparisonRange,
+        error: comparisonError,
+        changePreset(value) {
+          const option = comparison.options.find((item) => item.value === value);
+          if (!option) return;
+          setComparisonError('');
+          comparison.onPresetChange(option.value);
+        },
+        setDate(field, value) {
+          setComparisonRange((range) => ({ ...range, [field]: value }));
+        },
+        submit(event) {
+          event.preventDefault();
+          const { startDate, endDate } = comparisonRange;
+          if (!startDate || !endDate) {
+            setComparisonError('Informe as datas inicial e final do comparativo.');
+            return;
+          }
+          if (startDate > endDate) {
+            setComparisonError('A data inicial do comparativo deve ser anterior ou igual à data final.');
+            return;
+          }
+          setComparisonError('');
+          comparison.onApply(comparisonRange);
+        },
+      }
+    : null;
+
   const contextValue: DateFilterContextValue = {
     ariaLabel,
     options,
@@ -184,6 +253,7 @@ function DateFilterRoot<Preset extends string>({
     setMonth,
     handleSubmit,
     rangeError,
+    comparison: comparisonValue,
   };
 
   return (
@@ -339,6 +409,71 @@ function DateFilterError({ children, className, ...props }: HTMLAttributes<HTMLP
   );
 }
 
+function DateFilterComparisonSelect({ className, triggerClassName, ...props }: DateFilterSelectFieldProps) {
+  const { options, preset, changePreset, disabled } = useComparison();
+
+  // É um <label> para manter o mesmo tipo de props dos outros selects.
+  return (
+    <label {...props} className={cn('block min-w-64', className)}>
+      <Select value={preset} disabled={disabled} onValueChange={changePreset}>
+        <SelectTrigger
+          aria-label="Comparar com"
+          className={cn('h-12! w-full rounded-none border-border bg-background text-sm font-normal text-muted-foreground', triggerClassName)}
+        >
+          <span className="shrink-0">Comparar com:</span>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map(({ value, label }) => (
+            <SelectItem className="h-10 text-sm" key={value} value={value}>{label}</SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </label>
+  );
+}
+
+const COMPARISON_FIELDS = [
+  ['startDate', 'Data inicial do comparativo'],
+  ['endDate', 'Data final do comparativo'],
+] as const;
+
+function DateFilterComparisonRange({
+  className,
+  ...props
+}: Omit<FormHTMLAttributes<HTMLFormElement>, 'onSubmit' | 'children'>) {
+  const { preset, customPreset, range, setDate, submit, error, disabled, maxDate } = useComparison();
+  if (preset !== customPreset) return null;
+
+  return (
+    <form
+      {...props}
+      onSubmit={submit}
+      className={cn(
+        'flex flex-col items-start gap-3 border border-border bg-background p-3 sm:flex-row sm:items-end',
+        className,
+      )}
+    >
+      {COMPARISON_FIELDS.map(([field, label]) => (
+        <label key={field} className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
+          {label}
+          <Input
+            type="date"
+            required
+            value={range[field]}
+            max={maxDate}
+            disabled={disabled}
+            onChange={(event) => setDate(field, event.target.value)}
+            className="h-9 border border-border bg-background px-2 text-sm text-foreground"
+          />
+        </label>
+      ))}
+      <Button type="submit" disabled={disabled}>Aplicar comparativo</Button>
+      {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
+    </form>
+  );
+}
+
 export const DateFilter = {
   Root: DateFilterRoot,
   Toolbar: DateFilterToolbar,
@@ -350,4 +485,6 @@ export const DateFilter = {
   EndDateInput: DateFilterEndDateInput,
   ApplyButton: DateFilterApplyButton,
   Error: DateFilterError,
+  ComparisonSelect: DateFilterComparisonSelect,
+  ComparisonRange: DateFilterComparisonRange,
 };
