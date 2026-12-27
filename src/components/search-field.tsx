@@ -151,7 +151,7 @@ export function SearchField<T extends string>({
           aria-activedescendant={expanded ? `${listId}-${active}` : undefined}
           autoComplete="off"
           className={cn(
-            "min-w-0 flex-1 bg-transparent outline-none transition-opacity placeholder:text-muted-foreground",
+            "min-w-0 flex-1 bg-transparent outline-none transition-opacity border placeholder:text-muted-foreground",
             collapsed && "opacity-0"
           )}
           placeholder={placeholder}
