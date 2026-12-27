@@ -7,7 +7,7 @@ export interface PageStructureTitleProps extends HTMLAttributes<HTMLHeadingEleme
 
 export function PageStructureTitle({ children, className, ...props }: PageStructureTitleProps) {
   return (
-    <h1 {...props} className={cn('text-[26px] font-semibold tracking-tight sm:text-[32px]', className)}>
+    <h1 {...props} className={cn('text-[26px] text-black font-semibold tracking-tight sm:text-[32px]', className)}>
       {children}
     </h1>
   );

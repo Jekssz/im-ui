@@ -196,7 +196,7 @@ function DateFilterRoot<Preset extends string>({
 }
 
 function DateFilterToolbar({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cn(className)} />;
+  return <div {...props} className={cn('flex flex-wrap gap-2 items-center', className)} />;
 }
 
 export type DateFilterPresetsProps = HTMLAttributes<HTMLDivElement>;
