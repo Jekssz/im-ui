@@ -28,6 +28,11 @@
       "import": "./dist/components/tabs.js",
       "default": "./dist/components/tabs.js"
     },
+    "./search-field": {
+      "types": "./dist/components/search-field.d.ts",
+      "import": "./dist/components/search-field.js",
+      "default": "./dist/components/search-field.js"
+    },
     "./data-grid": {
       "types": "./dist/components/data-grid/data-grid.d.ts",
       "import": "./dist/components/data-grid/data-grid.js",

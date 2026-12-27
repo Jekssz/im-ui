@@ -6,6 +6,15 @@ import { Alert } from "@jekssz/im-ui/alert";
 import { Modal } from "@jekssz/im-ui/modal";
 import { PageShell } from "@jekssz/im-ui/page-shell";
 
+import { SearchField } from "@jekssz/im-ui/search-field";
+
+const campos = [
+  { value: "order", label: "Número do pedido", operator: "é" },
+  { value: "cpf", label: "CPF do cliente", operator: "é", transform: (q: string) => q.replace(/\D/g, "") },
+  { value: "name", label: "Nome do cliente", operator: "contém" },
+  { value: "invoice", label: "Nota fiscal", operator: "é" },
+];
+
 export default function Home() {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
@@ -39,6 +48,22 @@ export default function Home() {
             <Link href="/data-grid" className="inline-block rounded-md border px-3 py-2 text-sm">Abrir exemplo de Data Grid</Link>
           </section>
         </div>
+        <SearchField
+        options={campos}
+        placeholder="Buscar pedidos"  
+          onSearch={(result) => {
+            // result: { field: "cpf", query: "12345678900" } ou null ao limpar
+          }}
+        />
+        <SearchField
+        options={campos}
+        placeholder="Buscar pedidos"  
+        collapsible
+        onSearch={(result) => {
+            // result: { field: "cpf", query: "12345678900" } ou null ao limpar
+          }}
+        />
+        
       </PageShell>
     </div>
   );
