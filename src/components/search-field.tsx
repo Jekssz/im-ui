@@ -134,12 +134,12 @@ export function SearchField<T extends string>({
             setOpened(true)
             inputRef.current?.focus()
           }}
-          className="absolute inset-0 flex items-center justify-center z-10 h-10 w-10 cursor-pointer rounded-md outline-none hover:border-neutral-700 border-neutral-700 border bg-background shadow-xs hover:bg-accent"
+          className="absolute inset-0 flex items-center justify-center z-10 h-10 w-10 cursor-pointer rounded-md outline-none hover:border-neutral-700 border-neutral-700 bg-background shadow-xs hover:bg-accent"
         >
           <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
         </button>
       )}
-      <div className="flex h-10 items-center gap-2 overflow-hidden rounded-md border bg-background px-2.75 focus-within:border-foreground">
+      <div className="flex h-10 items-center gap-2 overflow-hidden rounded-md bg-background px-2.75 focus-within:border-foreground">
         <Search aria-hidden className="size-4 shrink-0 text-muted-foreground" />
         {selected && <span className={cn(chip, "max-w-[55%] truncate")}>{selected.label}</span>}
         <input
@@ -183,7 +183,7 @@ export function SearchField<T extends string>({
           role="listbox"
           // Mantém o foco no input ao clicar na lista
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-50 mt-1 max-h-80 overflow-y-auto rounded-md border bg-popover py-1 text-popover-foreground shadow-lg"
+          className="absolute inset-x-0 top-full z-50 mt-1 max-h-80 overflow-y-auto rounded-md bg-popover py-1 text-popover-foreground shadow-lg"
         >
           {sorted.map((option, index) => (
             <li
