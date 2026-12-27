@@ -65,7 +65,7 @@ function List({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>
     <TabsPrimitive.List
       {...props}
       ref={ref}
-      className={cn("flex min-w-0 flex-1 gap-1 overflow-x-auto", className)}
+      className={cn("flex min-w-0 flex-1 gap-1 overflow-x-auto border-b border-neutral-200", className)}
     />
   )
 }
@@ -112,4 +112,17 @@ function Arrow({ step, ...props }: ArrowProps & { step: 1 | -1 }) {
 const Previous = (props: ArrowProps) => <Arrow {...props} step={-1} />
 const Next = (props: ArrowProps) => <Arrow {...props} step={1} />
 
-export const Tabs = { Root, List, Trigger, Content, Previous, Next }
+// Setas com a mesma altura da List, para usar ao lado dela
+function Navigation({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      {...props}
+      className={cn("flex min-h-11.5 shrink-0 items-stretch self-stretch [&>button]:h-full border-b border-neutral-200", className)}
+    >
+      <Previous />
+      <Next />
+    </div>
+  )
+}
+
+export const Tabs = { Root, List, Trigger, Content, Previous, Next, Navigation }
