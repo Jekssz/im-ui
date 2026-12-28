@@ -53,7 +53,7 @@ export default function GridSearcher({ className, onChange, submit = true, param
       />
       {value && <Button type="button" variant="ghost" size="icon" aria-label="Limpar busca" onClick={() => { setValue(''); applySearch('') }} className="absolute right-1 top-1/2 size-7 -translate-y-1/2"><X className="size-4" /></Button>}
     </div>
-    {submit && <Button type="button" variant="secondary" onClick={() => applySearch(value)}><Search className="size-4" />Buscar</Button>}
+    {submit && <Button type="button" variant="outline" onClick={() => applySearch(value)}><Search className="size-4" />Buscar</Button>}
   </div>
 }
 

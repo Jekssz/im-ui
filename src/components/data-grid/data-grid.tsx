@@ -23,7 +23,7 @@ export interface Props extends HTMLAttributes<HTMLDivElement> {}
 export interface PropsRoot extends Props { enableCheckbox?: boolean }
 
 function GridRoot({ enableCheckbox = false, children, className, ...rest }: PropsRoot) {
-  return <DataGridProvider enableCheckbox={enableCheckbox}><div {...rest} className={cn('w-full space-y-4 rounded-md bg-background p-4 sm:p-5', className)}>{children}</div></DataGridProvider>
+  return <DataGridProvider enableCheckbox={enableCheckbox}><div {...rest} className={cn('w-full space-y-4 bg-transparent sm:p-5', className)}>{children}</div></DataGridProvider>
 }
 
 export interface Props_ extends ComponentProps<typeof Button> { migrate?: boolean }
