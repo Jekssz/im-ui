@@ -110,6 +110,134 @@ import { Alert } from "@jekssz/im-ui/alert";
 import { PageShell } from "@jekssz/im-ui/page-shell";
 ```
 
+`Modal` é controlado pela aplicação. Atualize `open` em `onOpenChange` para abrir e fechar o diálogo:
+
+```tsx
+import { useState } from "react";
+import { Modal } from "@jekssz/im-ui/modal";
+
+function Example() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>Abrir detalhes</button>
+      <Modal
+        open={open}
+        onOpenChange={setOpen}
+        title="Detalhes do pedido"
+        description="Confira as informações antes de continuar."
+      >
+        <p>Pedido #1234</p>
+        <button type="button" onClick={() => setOpen(false)}>Fechar</button>
+      </Modal>
+    </>
+  );
+}
+```
+
+`Alert` exibe uma mensagem com uma das variantes disponíveis:
+
+```tsx
+import { Alert } from "@jekssz/im-ui/alert";
+
+<Alert variant="success" title="Alterações salvas">
+  Seus dados foram atualizados.
+</Alert>
+```
+
+`PageShell` organiza título, ações opcionais e o conteúdo principal da página:
+
+```tsx
+import { PageShell } from "@jekssz/im-ui/page-shell";
+
+<PageShell title="Pedidos" actions={<button type="button">Novo pedido</button>}>
+  <p>Conteúdo da página.</p>
+</PageShell>
+```
+
+## NavTabs
+
+`NavTabs` oferece abas com setas de navegação. O subpath exporta `Tabs`; importe com alias para deixar o nome explícito:
+
+```tsx
+import { Tabs as NavTabs } from "@jekssz/im-ui/nav-tabs";
+
+<NavTabs.Root defaultValue="overview">
+  <div className="flex items-stretch">
+    <NavTabs.List aria-label="Seções do relatório">
+      <NavTabs.Trigger value="overview">Visão geral</NavTabs.Trigger>
+      <NavTabs.Trigger value="activity">Atividade</NavTabs.Trigger>
+    </NavTabs.List>
+    <NavTabs.Navigation />
+  </div>
+  <NavTabs.Content value="overview">Resumo do relatório.</NavTabs.Content>
+  <NavTabs.Content value="activity">Atividade recente.</NavTabs.Content>
+</NavTabs.Root>
+```
+
+## SearchField
+
+`SearchField` pode fazer uma busca simples ou apresentar opções para escolher o campo pesquisado:
+
+```tsx
+import { SearchField } from "@jekssz/im-ui/search-field";
+
+<SearchField
+  options={[
+    { value: "name", label: "Nome", operator: "contém" },
+    { value: "email", label: "E-mail", operator: "contém" },
+  ]}
+  placeholder="Buscar clientes"
+  onSearch={(result) => console.log(result)}
+/>
+```
+
+## ExpandableButton
+
+`ExpandableButton` mostra o texto ao focar ou passar o mouse; `content="expanded"` mantém o texto visível:
+
+```tsx
+import { Search } from "lucide-react";
+import { ExpandableButton } from "@jekssz/im-ui/expandable-button";
+
+<ExpandableButton icon={<Search />} content="expanded" onClick={openSearch}>
+  Buscar
+</ExpandableButton>
+```
+
+## AuthGate
+
+`AuthGate` reúne slots para montar uma tela de autenticação. O consumidor controla os valores e o envio do formulário:
+
+```tsx
+import { useState } from "react";
+import { AuthGate } from "@jekssz/im-ui/auth-gate";
+
+function LoginForm() {
+  const [email, setEmail] = useState("");
+
+  return (
+    <AuthGate.Root>
+      <AuthGate.Section>
+        <AuthGate.Brand src="/logo.svg" alt="Minha marca" width={160} height={48} />
+        <AuthGate.Form onSubmit={(event) => { event.preventDefault(); submitLogin(email); }}>
+          <AuthGate.Input
+            variant="email"
+            label="E-mail"
+            value={email}
+            onChange={setEmail}
+            placeholder="voce@exemplo.com"
+            autoFocus={false}
+          />
+          <AuthGate.SubmitButton>Continuar</AuthGate.SubmitButton>
+        </AuthGate.Form>
+      </AuthGate.Section>
+    </AuthGate.Root>
+  );
+}
+```
+
 O `DataGrid` fornece uma composição de tabela com seleção opcional, estados de carregamento/vazio, ações, paginação e controles de busca e filtros integrados aos parâmetros da URL. Importe-o de `@jekssz/im-ui/data-grid` e use dentro de um Client Component do Next.js:
 
 ```tsx
@@ -154,14 +282,25 @@ import { Feed } from "@jekssz/im-ui/feed";
 
 Cada coluna define `id`, `label` e `renderCell`; `compare` habilita ordenação e recebe o comparador específico do consumidor. `pageSize` define paginação client-side. `sort`, `page`, callbacks e `resetKey` podem controlar/ajustar o estado. Para persistir visibilidade, o consumidor carrega e grava `hiddenColumnIds` em seu serviço.
 
-`PageStructure` oferece slots compostos para estruturar páginas: `Root`, `Header` e `Main`. Importe de `@jekssz/im-ui/page-structure`.
+`PageStructure` oferece slots para compor o cabeçalho e o conteúdo da página. `Root` organiza os elementos do topo; `BackButton` recebe o destino da navegação; `Section` exige um `name` e pode agrupar título, tag e texto. Importe de `@jekssz/im-ui/page-structure`.
 
 ```tsx
 import { PageStructure } from "@jekssz/im-ui/page-structure";
 
 <PageStructure.Root>
-  <PageStructure.Header title="Pedidos" description="Acompanhe os pedidos" backHref="/" />
-  <PageStructure.Main>{/* conteúdo da página */}</PageStructure.Main>
+  <PageStructure.BackButton backHref="/" backLabel="Voltar para início" />
+  <PageStructure.Section name="pedidos">
+    <PageStructure.Tag>Operações</PageStructure.Tag>
+    <PageStructure.Title>Pedidos</PageStructure.Title>
+    <PageStructure.Text>Acompanhe e gerencie os pedidos da sua equipe.</PageStructure.Text>
+  </PageStructure.Section>
+</PageStructure.Root>
+
+<PageStructure.Main>
+  <PageStructure.Section name="lista-de-pedidos">
+    {/* filtros e tabela de pedidos */}
+  </PageStructure.Section>
+</PageStructure.Main>
 </PageStructure.Root>
 ```
 
