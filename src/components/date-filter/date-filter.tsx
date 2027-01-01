@@ -7,6 +7,7 @@ import { Button } from '../primitives/button';
 import { Input } from '../primitives/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../primitives/select';
 import { cn } from '../../lib/utils';
+import { Label } from '#components/primitives/label';
 
 const presetButtonVariants = cva(
   'h-9 rounded-none border px-3 text-xs font-medium transition-colors',
@@ -313,7 +314,7 @@ function DateFilterYearSelect({ className, triggerClassName, ...props }: DateFil
   const { disabled, selectedYear, yearOptions, setYear } = useDateFilter();
 
   return (
-    <label {...props} className={cn('flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto', className)}>
+    <Label {...props} className={cn('flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto', className)}>
       Ano
       <Select value={selectedYear} disabled={disabled} onValueChange={setYear}>
         <SelectTrigger aria-label="Ano" className={cn('h-9 w-40 border-border bg-background text-sm text-foreground', triggerClassName)}>
@@ -323,7 +324,7 @@ function DateFilterYearSelect({ className, triggerClassName, ...props }: DateFil
           {yearOptions.map((year) => <SelectItem key={year} value={year}>{year}</SelectItem>)}
         </SelectContent>
       </Select>
-    </label>
+    </Label>
   );
 }
 
@@ -331,7 +332,7 @@ function DateFilterMonthSelect({ className, triggerClassName, ...props }: DateFi
   const { disabled, selectedYear, selectedMonth, availableMonths, setMonth } = useDateFilter();
 
   return (
-    <label {...props} className={cn('flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto', className)}>
+    <Label {...props} className={cn('flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto', className)}>
       Mês
       <Select value={selectedMonth} disabled={disabled || !selectedYear} onValueChange={setMonth}>
         <SelectTrigger aria-label="Mês" className={cn('h-9 w-40 border-border bg-background text-sm text-foreground', triggerClassName)}>
@@ -343,7 +344,7 @@ function DateFilterMonthSelect({ className, triggerClassName, ...props }: DateFi
           ))}
         </SelectContent>
       </Select>
-    </label>
+    </Label>
   );
 }
 
@@ -356,7 +357,7 @@ function DateFilterStartDateInput({ className, ...props }: DateFilterDateInputPr
   const { startDate, onStartDateChange, maxDate, disabled } = useDateFilter();
 
   return (
-    <label className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
+    <Label className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
       Data inicial
       <Input
         {...props}
@@ -368,7 +369,7 @@ function DateFilterStartDateInput({ className, ...props }: DateFilterDateInputPr
         onChange={(event) => onStartDateChange(event.target.value)}
         className={cn('h-9 border border-border bg-background px-2 text-sm text-foreground', className)}
       />
-    </label>
+    </Label>
   );
 }
 
@@ -376,7 +377,7 @@ function DateFilterEndDateInput({ className, ...props }: DateFilterDateInputProp
   const { endDate, onEndDateChange, maxDate, disabled } = useDateFilter();
 
   return (
-    <label className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
+    <Label className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
       Data final
       <Input
         {...props}
@@ -388,7 +389,7 @@ function DateFilterEndDateInput({ className, ...props }: DateFilterDateInputProp
         onChange={(event) => onEndDateChange(event.target.value)}
         className={cn('h-9 border border-border bg-background px-2 text-sm text-foreground', className)}
       />
-    </label>
+    </Label>
   );
 }
 
@@ -412,9 +413,9 @@ function DateFilterError({ children, className, ...props }: HTMLAttributes<HTMLP
 function DateFilterComparisonSelect({ className, triggerClassName, ...props }: DateFilterSelectFieldProps) {
   const { options, preset, changePreset, disabled } = useComparison();
 
-  // É um <label> para manter o mesmo tipo de props dos outros selects.
+  // É um <Label> para manter o mesmo tipo de props dos outros selects.
   return (
-    <label {...props} className={cn('flex shrink-0 w-fit', className)}>
+    <Label {...props} className={cn('flex shrink-0 w-fit', className)}>
       <Select value={preset} disabled={disabled} onValueChange={changePreset}>
         <SelectTrigger
           aria-label="Comparar com"
@@ -429,7 +430,7 @@ function DateFilterComparisonSelect({ className, triggerClassName, ...props }: D
           ))}
         </SelectContent>
       </Select>
-    </label>
+    </Label>
   );
 }
 
@@ -455,7 +456,7 @@ function DateFilterComparisonRange({
       )}
     >
       {COMPARISON_FIELDS.map(([field, label]) => (
-        <label key={field} className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
+        <Label key={field} className="flex w-full flex-col gap-1 text-xs text-muted-foreground sm:w-auto">
           {label}
           <Input
             type="date"
@@ -466,7 +467,7 @@ function DateFilterComparisonRange({
             onChange={(event) => setDate(field, event.target.value)}
             className="h-9 border border-border bg-background px-2 text-sm text-foreground"
           />
-        </label>
+        </Label>
       ))}
       <Button type="submit" disabled={disabled}>Aplicar comparativo</Button>
       {error && <p role="alert" className="text-xs text-destructive">{error}</p>}

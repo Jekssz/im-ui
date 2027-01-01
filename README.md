@@ -21,7 +21,17 @@ Componentes ficam em `src/components`, hooks em `src/hooks` e utilitários em `s
 
 Consulte [ARCHITECTURE.md](./ARCHITECTURE.md) para os padrões de arquitetura, composição de componentes, estilos e exports públicos.
 
-Cada componente deve ter seu subpath público resolvido em `package.json`. Componentes organizados em pastas usam exports explícitos para seus arquivos compilados e declarações, como `@jekssz/im-ui/data-grid`.
+Cada componente público deve ter seu subpath público resolvido em `package.json`. Primitivas em `src/components/primitives` são internas. Componentes públicos organizados em pastas usam exports explícitos para seus arquivos compilados e declarações, como `@jekssz/im-ui/data-grid`.
+
+## Adicionar componentes Shadcn
+
+A configuração na raiz instala componentes Shadcn em `src/components/primitives`, dentro do pacote compartilhado. Execute na raiz:
+
+```sh
+yarn dlx shadcn@latest add label -c .
+```
+
+Substitua `label` pelo componente desejado. O CLI pode adicionar dependências ao pacote raiz. O `playground/` é apenas para validar o uso dos componentes e não é o destino da instalação.
 
 ## Tabs
 

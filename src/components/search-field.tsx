@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react"
 import { Pin, Search, X } from "lucide-react"
 import { cn } from "../lib/utils"
-import { Button } from "./primitives/button"
+import { Input } from "./primitives/input"
 
 export type SearchFieldOption<T extends string = string> = {
   value: T
@@ -143,7 +143,7 @@ export function SearchField<T extends string>({
       <div className="flex h-10 items-center gap-2 overflow-hidden rounded-md bg-background px-2.75 focus-within:border-foreground">
         <Search aria-hidden className="size-4 shrink-0" />
         {selected && <span className={cn(chip, "max-w-[55%] truncate")}>{selected.label}</span>}
-        <input
+        <Input
           ref={inputRef}
           role={hasOptions ? "combobox" : "searchbox"}
           aria-label={selected ? `Buscar por ${selected.label}` : placeholder}
@@ -152,7 +152,7 @@ export function SearchField<T extends string>({
           aria-activedescendant={expanded ? `${listId}-${active}` : undefined}
           autoComplete="off"
           className={cn(
-            "min-w-0 flex-1 bg-transparent outline-none transition-opacity placeholder:text-muted-foreground",
+            "h-auto w-auto min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 py-0 text-sm shadow-none outline-none transition-opacity focus-visible:border-0 focus-visible:ring-0 dark:bg-transparent",
             collapsed && "opacity-0"
           )}
           placeholder={placeholder}

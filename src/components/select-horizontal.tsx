@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { cn } from "../lib/utils"
+import { Input } from "./primitives/input"
+import { Label } from "./primitives/label"
 
 export type SelectHorizontalOption<T extends string = string> = {
   value: T
@@ -68,14 +70,14 @@ export function SelectHorizontal<T extends string>({
     >
       <div ref={rowRef} className="relative flex w-max gap-1">
         {options.map((option) => (
-          <label
+          <Label
             key={option.value}
             className={cn(
               item,
-              "relative cursor-pointer text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-ring"
+              "relative cursor-pointer gap-0 font-normal text-muted-foreground transition-colors hover:bg-muted hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-ring"
             )}
           >
-            <input
+            <Input
               type="radio"
               className="sr-only"
               name={name}
@@ -84,7 +86,7 @@ export function SelectHorizontal<T extends string>({
               onChange={() => onValueChange(option.value)}
             />
             {option.label}
-          </label>
+          </Label>
         ))}
 
         <div

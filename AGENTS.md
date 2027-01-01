@@ -22,9 +22,11 @@
 
 - Componentes: `src/components/`; hooks: `src/hooks/`; utilitários: `src/lib/`.
 - O build usa `tsconfig.build.json`, `rootDir: src`, `outDir: dist`, `declaration: true`.
-- Imports entre módulos do pacote são relativos. Evite aliases `@/` para que os arquivos emitidos em `dist` sejam resolvidos por consumidores externos.
+- Imports entre módulos do pacote são relativos, exceto os aliases `#components/*`, `#lib/*` e `#hooks/*` usados pelos componentes gerados pelo Shadcn. Esses aliases mapeiam tipos para `src/` durante o desenvolvimento e módulos/declarations para `dist/` através de `package.json#imports`.
+- O Shadcn é configurado na raiz para instalar componentes em `src/components/primitives`; use `yarn dlx shadcn@latest add <componente> -c .`. O `playground/` é apenas consumidor de demonstração.
+- Primitivas não são exports públicos; o padrão curinga de `package.json` bloqueia `@jekssz/im-ui/primitives/*`.
 - Exports públicos usam subpaths derivados dos arquivos: `@jekssz/im-ui/modal`, `@jekssz/im-ui/alert` e `@jekssz/im-ui/page-shell`.
-- Cada componente deve ter seu subpath público resolvido em `package.json`. Para componentes em pastas, configure um export explícito que aponte para os arquivos compilados e suas declarações, como `@jekssz/im-ui/data-grid`.
+- Cada componente público deve ter seu subpath resolvido em `package.json`; primitivas internas não recebem exports públicos. Para componentes públicos em pastas, configure um export explícito que aponte para os arquivos compilados e suas declarações, como `@jekssz/im-ui/data-grid`.
 - Preserve diretivas como `"use client"` nos módulos client (por exemplo, Modal baseado em Radix Dialog).
 - Componentes atuais: `Modal` controlado (`open`, `onOpenChange`, `title`, `description?`, `children`, `className?`, `contentProps?`); `Alert` com variantes `default`, `destructive`, `success`; `PageShell` com `title`, `actions?`, `children`, `className?`; `Feed.Chart.List` genérico e controlável, sem dependência de dados ou persistência do consumidor.
 - Para novas variantes, prefira props/slots e `class-variance-authority`. Não incluir API, regras de negócio ou rotas próprias dos consumidores.

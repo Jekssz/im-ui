@@ -56,8 +56,10 @@ Controles do Data Grid que usam `next/navigation` devem ser renderizados dentro 
 
 ## API pública e build
 
-- Importe módulos internos do pacote usando caminhos relativos; não use aliases que não existam no projeto consumidor.
-- Todo componente deve ter um subpath público resolvido em `package.json`.
+- Importe módulos internos do pacote usando caminhos relativos, exceto os aliases `#components/*`, `#lib/*` e `#hooks/*` gerados pelo Shadcn. Esses aliases são resolvidos para `src/` pelo TypeScript e para `dist/` por `package.json#imports`, sem depender de aliases do consumidor.
+- A configuração Shadcn da raiz instala componentes em `src/components/primitives`; `playground/` é somente um consumidor de demonstração.
+- Primitivas internas não são subpaths públicos. O bloqueio de `./primitives/*` no mapa de exports prevalece sobre o export curinga.
+- Todo componente público deve ter um subpath resolvido em `package.json`; primitivas internas não são exportadas.
 - Componentes em pastas precisam de um export explícito para o JavaScript compilado e sua declaração TypeScript em `dist`. Exemplo: `@jekssz/im-ui/data-grid` aponta para `dist/components/data-grid/data-grid.js` e `data-grid.d.ts`.
 - O build usa `tsconfig.build.json`, com `src/` como raiz, `dist/` como saída e declarações TypeScript.
 - Mantenha React, React DOM, Next.js e Tailwind CSS como peer dependencies; dependências usadas internamente pelo pacote devem estar declaradas no pacote.

@@ -10,6 +10,9 @@ import {
   type ReactNode,
 } from 'react';
 import { cn } from '../../../lib/utils';
+import { Button } from '../../primitives/button';
+import { Checkbox } from '../../primitives/checkbox';
+import { Label } from '../../primitives/label';
 
 export type FeedChartListSortDirection = 'asc' | 'desc';
 
@@ -261,12 +264,14 @@ function FeedChartListTable({
                   className={headerClassName}
                 >
                   {column.sortable ? (
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => onSort(column.id)}
                       aria-label={`Ordenar por ${column.label} em ordem ${nextDirection === 'asc' ? 'crescente' : 'decrescente'}`}
                       className={cn(
-                        'inline-flex w-full items-center gap-1 hover:text-foreground',
+                        'h-auto w-full justify-start rounded-none px-0 py-0 text-inherit hover:bg-transparent hover:text-foreground',
                         column.align === 'right' && 'justify-end',
                         sortButtonClassName,
                       )}
@@ -278,7 +283,7 @@ function FeedChartListTable({
                       )}>
                         {active ? (direction === 'asc' ? '↑' : '↓') : '↕'}
                       </span>
-                    </button>
+                    </Button>
                   ) : column.label}
                 </th>
               );
@@ -347,25 +352,29 @@ function FeedChartListPagination({
       <p className={cn('text-xs text-muted-foreground', statusClassName)}>Exibindo {firstRow}–{lastRow} de {new Intl.NumberFormat('pt-BR').format(totalRows)} {itemLabel}</p>
       {pageCount > 1 && (
         <nav className="flex items-center gap-2" aria-label={ariaLabel}>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             aria-label="Página anterior"
             disabled={page === 1}
             onClick={() => onPageChange(page - 1)}
-            className={cn('h-8 border border-border px-3 text-xs font-medium text-muted-foreground hover:border-muted-foreground disabled:cursor-not-allowed disabled:opacity-40', buttonClassName)}
+            className={cn('h-8 rounded-none border border-border px-3 text-xs font-medium text-muted-foreground shadow-none hover:border-muted-foreground hover:bg-transparent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40', buttonClassName)}
           >
             Anterior
-          </button>
+          </Button>
           <span className="text-xs text-muted-foreground">{pageLabel} {page} de {pageCount}</span>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             aria-label="Próxima página"
             disabled={page === pageCount}
             onClick={() => onPageChange(page + 1)}
-            className={cn('h-8 border border-border px-3 text-xs font-medium text-muted-foreground hover:border-muted-foreground disabled:cursor-not-allowed disabled:opacity-40', buttonClassName)}
+            className={cn('h-8 rounded-none border border-border px-3 text-xs font-medium text-muted-foreground shadow-none hover:border-muted-foreground hover:bg-transparent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40', buttonClassName)}
           >
             Próxima
-          </button>
+          </Button>
         </nav>
       )}
     </div>
@@ -429,14 +438,16 @@ function FeedChartListColumnVisibility({
         <div className="mb-2 flex items-center justify-between gap-2">
           <p className={cn('text-xs font-semibold text-foreground', headingClassName)}>Colunas visíveis</p>
           {hiddenCount > 0 && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               disabled={preferencesLoading || preferencesSaving}
               onClick={() => onHiddenColumnIdsChange([])}
-              className={cn('text-[10px] font-medium text-destructive hover:underline disabled:opacity-50', restoreClassName)}
+              className={cn('h-auto rounded-none px-0 py-0 text-[10px] font-medium text-destructive hover:bg-transparent hover:underline hover:text-destructive disabled:opacity-50', restoreClassName)}
             >
               Restaurar padrão
-            </button>
+            </Button>
           )}
         </div>
         {preferencesLoading ? (
@@ -445,9 +456,9 @@ function FeedChartListColumnVisibility({
           <div className="space-y-2 py-2">
             <p role="alert" className={cn('text-xs text-destructive', errorClassName)}>{preferencesError}</p>
             {onRetryPreferences && (
-              <button type="button" onClick={onRetryPreferences} className={cn('text-xs font-medium text-foreground underline', retryClassName)}>
+              <Button type="button" variant="ghost" size="sm" onClick={onRetryPreferences} className={cn('h-auto rounded-none px-0 py-0 text-xs font-medium text-foreground underline hover:bg-transparent hover:text-foreground', retryClassName)}>
                 Tentar novamente
-              </button>
+              </Button>
             )}
           </div>
         ) : (
@@ -455,16 +466,15 @@ function FeedChartListColumnVisibility({
             {columns.map((column) => {
               const checked = !hiddenColumnIds.includes(column.id);
               return (
-                <label key={column.id} className={cn('flex items-center gap-2 py-1 text-xs text-foreground', optionClassName)}>
-                  <input
-                    type="checkbox"
+                <Label key={column.id} className={cn('flex items-center gap-2 py-1 text-xs font-normal leading-normal text-foreground', optionClassName)}>
+                  <Checkbox
                     checked={checked}
                     disabled={preferencesSaving || (checked && visibleCount === 1)}
-                    onChange={(event) => toggleColumn(column.id, event.target.checked)}
-                    className={cn('accent-primary', checkboxClassName)}
+                    onCheckedChange={(value) => toggleColumn(column.id, value === true)}
+                    className={checkboxClassName}
                   />
                   <span>{column.label}</span>
-                </label>
+                </Label>
               );
             })}
           </div>

@@ -4,6 +4,7 @@ import { useState, type HTMLAttributes } from 'react'
 import { Input } from '../primitives/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../primitives/select'
 import { cn } from '../../lib/utils'
+import { Label } from '#components/primitives/label'
 
 export type DateRangePreset =
   | 'today'
@@ -99,7 +100,7 @@ export function DateRangeFilter({ className, startDate, endDate, onChange, ...pr
   return (
     <div {...props} className={cn('grid gap-3 sm:col-span-2', className)}>
       <div className="grid gap-1.5 text-xs font-semibold text-foreground">
-        <label htmlFor="data-grid-date-preset">Período</label>
+        <Label htmlFor="data-grid-date-preset">Período</Label>
         <Select
           value={activePreset}
           onValueChange={(value) => {
@@ -117,7 +118,7 @@ export function DateRangeFilter({ className, startDate, endDate, onChange, ...pr
       </div>
       {activePreset === 'custom' && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <label htmlFor="data-grid-date-start" className="grid gap-1.5 text-[11px] font-medium text-muted-foreground">
+          <Label htmlFor="data-grid-date-start" className="grid gap-1.5 text-[11px] font-medium text-muted-foreground">
             Data inicial
             <Input
               id="data-grid-date-start"
@@ -127,8 +128,8 @@ export function DateRangeFilter({ className, startDate, endDate, onChange, ...pr
               onChange={(event) => onChange({ startDate: event.target.value, endDate })}
               className="rounded-none border-border text-sm"
             />
-          </label>
-          <label htmlFor="data-grid-date-end" className="grid gap-1.5 text-[11px] font-medium text-muted-foreground">
+          </Label>
+          <Label htmlFor="data-grid-date-end" className="grid gap-1.5 text-[11px] font-medium text-muted-foreground">
             Data final
             <Input
               id="data-grid-date-end"
@@ -138,7 +139,7 @@ export function DateRangeFilter({ className, startDate, endDate, onChange, ...pr
               onChange={(event) => onChange({ startDate, endDate: event.target.value })}
               className="rounded-none border-border text-sm"
             />
-          </label>
+          </Label>
         </div>
       )}
     </div>
