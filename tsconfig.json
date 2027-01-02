@@ -8,17 +8,13 @@
     "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": ".",
     "paths": {
-      "#components/*": ["src/components/*"],
-      "#lib/*": ["src/lib/*"],
-      "#hooks/*": ["src/hooks/*"]
-    },
-    "noEmit": true,
-    "ignoreDeprecations": "6.0"
+      "#components/*": ["./src/components/*"],
+      "#lib/*": ["./src/lib/*"],
+      "#hooks/*": ["./src/hooks/*"]
+        },
+    "noEmit": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }
